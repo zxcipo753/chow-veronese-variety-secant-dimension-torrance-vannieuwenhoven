@@ -10,13 +10,13 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publication_date": "2026-12-30",
   "upload_type": "publication",
   "publication_type": "preprint",
   "access_right": "open",
   "license": "cc-by-4.0",
-  "description": "We prove Conjecture 1.1 of Torrance and Vannieuwenhoven for every partition λ of every positive degree d, every number n of complex variables and every secant order r ≥ 1. For λ of length s, the variety of products of powers of linear forms has rth secant dimension min{r(1 + s(n − 1)), binom(n + d − 1, d)} − 1 outside the following cases. For quadrics with r ≥ 2 and h = sr < n the dimension is h(2n − h + 1)/2 − 1. For pure powers the remaining exceptions are the cubic at (n, r) = (5, 7) and the quartics at (3, 5), (4, 9), (5, 14). For (2, 1) they occur at r = n − 1 in three, four and five variables. Each nonquadratic exception has codimension one in the ambient space. In particular, there are no exceptions in degree at least five. A repeated factor can force many tangent directions into the square of the ideal used for restriction. We instead specialize factors into the kernel of a directional derivative and use two successive images to measure the space available for cofactors. Colliding the factors on a line gives a common limit for all partitions of a given length. Cyclic actions impose the required incidences on these lines and reduce the remaining rank calculations to individual character spaces.",
+  "description": "We prove Conjecture 1.1 of Torrance and Vannieuwenhoven for every partition λ of every positive degree d, every number n of complex variables and every secant order r ≥ 1. For λ of length s, the variety of products of powers of linear forms has rth secant dimension min{r(1 + s(n − 1)), binom(n + d − 1, d)} − 1 outside the following cases. For quadrics with r ≥ 2 and h = sr < n the dimension is h(2n − h + 1)/2 − 1. For pure powers the remaining exceptions are the cubic at (n, r) = (5, 7) and the quartics at (3, 5), (4, 9), (5, 14). For (2, 1) they occur at r = n − 1 in three, four and five variables. Each nonquadratic exception has codimension one in the ambient space. In particular, there are no exceptions in degree at least five. The dimension formula also holds for joins involving distinct partitions of the same degree and length. A repeated factor can force many tangent directions into the square of the ideal used for restriction. We specialize factors into the kernel of a directional derivative and use two successive images to measure the space available for cofactors. Colliding the factors on a line gives a common limit for all partitions of a given length. Cyclic actions impose the required incidences on these lines and reduce the remaining rank calculations to individual character spaces.",
   "keywords": [
     "secant varieties",
     "Chow-Veronese varieties",

@@ -489,11 +489,20 @@ FOUR_DIRECT={(4,3),(7,3),(7,6),(9,7),(9,8),(11,9),(14,13),(15,14),(16,15)}
 def check_direct():
     n=4
     cnt=0
+    multiple=set()
     for d,s in sorted(FOUR_DIRECT):
+        before=cnt
         for lam in partitions(d):
             if len(lam)==s:
                 assert critical_matrix(n,lam), (n,lam)
                 cnt+=1
+        assert cnt>before
+        if cnt-before>1:
+            multiple.add((d,s))
+    # For joins the constant-type matrices alone do not suffice.
+    # check_lines verifies both critical orders of each common line certificate.
+    assert multiple == {(7,3),(9,7),(11,9)}
+    assert all(LINE_CERTS[n,d,s]==1 for d,s in multiple)
     assert cnt==14
     print('Quaternary full matrices',cnt,flush=True)
 
@@ -1076,6 +1085,7 @@ def caps(n,e,s,w,lo,hi):
 
 
 def mincount(c,k,q):
+    """A sufficient count from the unrounded chord. Rounding in lowrank can save a step."""
     base,steps,room,l,h=c
     if k>base+room:return 10**18
     if k<=base:return max(0,l-(base-k)//q)
@@ -2584,6 +2594,7 @@ def check_orbits(keys):
 
 
 def check_small():
+    """The 462 by 460 auxiliary jet test has no character decomposition."""
     n,e,s,a,b = 6,6,5,17,3
     q = Q(n,s)*a+n*b
     assert q == 460 and N(n,e) == 462
@@ -2725,6 +2736,22 @@ def check_cuts():
     assert 120*Q(9,3)+58*Q(10,3)+360 == 4984
     assert 120*Q(9,3)+3 == N(9,6)
     assert 59*Q(10,3)-3+360 >= N(10,5)
+    # In the largest example, the last insertion sees t1 - 1 blocks.
+    # The number a of unrestricted blocks changes between the two orders.
+    assert roots(11,14,12) == (16208,16209)
+    assert purecaps(11,13,12)[3] == 9452 and purecaps(11,12,12)[4] == 5405
+    for r,expected in (
+            (16208, ('pure',   7497,0,0,0,8711,8711)),
+            (16209, ('insert', 7497,0,17,0,8695,8712))):
+        rule,f,u,v,h = ROUTES[11,14,12,r,0,0]
+        a = r-f-u-v-h
+        t1 = a+u+v+h
+        assert (rule,f,u,v,h,a,t1) == expected
+        assert f*Q(10,12) == 817173 == N(10,14)-17
+        if rule == 'insert':
+            assert t1-1 == 8711 and t1 == a+v
+            q = Q(11,12)
+            assert N(11,13)-(t1-1)*q == 90035 > q*(q-1) == 14520
     assert (len(seen),nr,base)==(581,328,287)
     rules=Counter(ROUTES[n,d,s,r,0,0][0] for n,d,s in selected for r in roots(n,d,s))
     assert rules==dict(pure=109,orbit=68,margin=49,caps=29,insert=21,pencil=9,cyclic=2)
@@ -3697,8 +3724,9 @@ def main():
     assert max(b[1] for b in blocks)==295 and max(b[2] for b in blocks)==294
     print('Line lists and ordinary base cases verified')
     print('Cyclic jet lists',len(ORBITS),'character blocks',sum(b[0] for b in blocks))
-    print('Largest jet block row and column counts',max(b[1] for b in blocks),
+    print('Largest cyclic character block in the jet tests, rows by columns',max(b[1] for b in blocks),
           max(b[2] for b in blocks))
+    print('Auxiliary jet test without characters, rows by columns',N(6,6),17*Q(6,5)+3*6)
     print('Mixed cut states',states,'critical orders',orders)
     print('Critical orders across the 158 formats',selected)
     print('Partition-specific pairs',pairs,'critical orders',tests,'window orders',window)
