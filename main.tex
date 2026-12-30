@@ -1,0 +1,2595 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=1.06in,top=0.97in,bottom=1.06in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,tabularx}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Secant dimensions of Chow-Veronese varieties},
+ pdfauthor={Qian Peng and Peiwei Wu},
+ pdfsubject={Products of powers of linear forms over the complex numbers},
+ pdfkeywords={secant variety, Chow-Veronese variety, nondefectivity, interpolation}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\sect}[1]{Section~\ref{#1}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=9000
+\allowdisplaybreaks[1]
+
+\title{Secant dimensions of Chow--Veronese varieties}
+\author{Qian Peng\thanks{Corresponding author. Email: \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}} \and Peiwei Wu}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove Conjecture 1.1 of Torrance and Vannieuwenhoven for every
+partition $\lambda$ of every positive degree $d$, every number $n$ of
+complex variables and every secant order $r\ge1$.
+For $\lambda$ of length $s$, the variety of products of powers of linear
+forms has $r$th secant dimension
+$\min\{r(1+s(n-1)),\binom{n+d-1}{d}\}-1$ outside the following cases.
+For quadrics with $r\ge2$ and $h=sr<n$ the dimension is
+$h(2n-h+1)/2-1$. For pure powers the remaining exceptions are the
+cubic at $(n,r)=(5,7)$ and the quartics at $(3,5),(4,9),(5,14)$.
+For $(2,1)$ they occur at $r=n-1$ in three, four and five variables.
+Each nonquadratic exception has codimension one in the ambient space.
+In particular, there are no exceptions in degree at least five.
+A repeated factor can force many tangent directions into the square
+of the ideal used for restriction. We instead specialize factors into
+the kernel of a directional derivative and use two successive images
+to measure the space available for cofactors. Colliding the factors
+on a line gives a common limit for all partitions of a given length.
+Cyclic actions impose the required incidences on these lines and
+reduce the remaining rank calculations to individual character spaces.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+How many coefficients can vary independently in a sum of $r$ products
+of powers of linear forms? The exponents specify a partition
+$\lambda=(\lambda_1,\ldots,\lambda_s)$ of $d$. In the space $V=\C^n$
+of linear forms, put
+\[
+ X_\lambda=\big\{[L_1^{\lambda_1}\cdots L_s^{\lambda_s}]:
+       L_i\in V\setminus\{0\}\big\}\subset\PP(S^dV).
+\]
+Its $r$th secant variety $\sigma_r(X_\lambda)$ is the Zariski closure of
+the union of the spans of $r$ points. The affine cone parametrizes limits
+of the sums in question. Unique factorization gives $\dim X_\lambda=s(n-1)$.
+Write
+\[
+ N(n,d)=\binom{n+d-1}{d},\qquad q_n(s)=1+s(n-1).
+\]
+
+\begin{theorem}\label{thm:main}
+For every $n,d,r\ge1$ and every partition $\lambda$ of $d$ of length $s$,
+\[
+ \dim\sigma_r(X_\lambda)=\min\{r q_n(s),N(n,d)\}-1
+\]
+except in the cases of Table~\ref{tab:exception}, where the last column
+gives the actual dimension.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{All defective secants. The parameter $n$ counts variables.}\label{tab:exception}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Partition & Conditions & Projective dimension\\
+\midrule
+$(2)$ or $(1,1)$ & $r\ge2$, $h=sr<n$ & $h(2n-h+1)/2-1$\\
+$(3)$ & $(n,r)=(5,7)$ & $33$\\
+$(4)$ & $(n,r)=(3,5),(4,9),(5,14)$ & $13,33,68$, respectively\\
+$(2,1)$ & $(n,r)=(3,2),(4,3),(5,4)$ & $8,18,33$, respectively\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This gives precisely Conjecture~1.1 and Table~1 of Torrance and
+Vannieuwenhoven~\cite{TV}. Their projective parameter is $n-1$ here.
+For $d\ge5$ the least number of summands for a general form is therefore
+$\lceil N(n,d)/q_n(s)\rceil$, since a dense constructible image contains
+a nonempty open set. In particular this number depends on the multiplicities
+only through their sum and their number.
+
+\subsection{What an ordinary restriction misses}\label{sec:example}
+
+Consider $A^2B^2C^2$ in ten variables. One summand contributes $28$
+affine tangent dimensions. The two orders bracketing $5005/28$ are
+$178$ and $179$. At the lower order the target is $4984$.
+To take a trace modulo a linear form $x$, one might keep $120$ summands
+general and set $C=x$ in the other $58$. The trace can accommodate
+$120\cdot25=3000$ dimensions in a space of dimension $3003$.
+
+Now look one power of $x$ further. The specialized tangent is
+\[
+ T(x^2A^2B^2)=xA^2B^2V+x^2AB^2V+x^2A^2BV.
+\]
+Only nine dimensions survive modulo $x^2$. All columns divisible by
+$x^2$ share a space of dimension $N(10,4)=715$. The rank is at most
+\[
+ \underbrace{120\cdot28}_{\text{general}}
+ +\underbrace{58\cdot9}_{\text{modulo }x^2}
+ +\underbrace{715}_{x^2 S^4V}=4597=4984-387.
+\]
+The deficit of $387$ belongs to this specialization. In fact the bound
+is attained. The nine-variable case proved below gives $3000$
+independent trace columns. The next layer, $(x)/(x^2)$ in degree
+six, is a copy of the nine-variable quintics. The $58$ specialized
+blocks contribute $522$ dimensions there, as one sees by setting
+$B=A$ in the layer and applying Alexander--Hirschowitz~\cite{AH}.
+The $120$ other blocks contribute three cofactors each. They are
+independent modulo those $522$ columns by Lemma~\ref{lem:cofactor},
+since $522+360\le N(9,5)=1287$. Finally, inside $(x^2)$ the $58$
+tangents of type $(2,2)$ fill after division by $x^2$, by
+Proposition~\ref{prop:two}. These open conditions hold simultaneously.
+The three layers thus contribute $3000+882+715=4597$ dimensions.
+
+Instead fix a covector $D$ and put all three factors of each of $120$
+products in $H=\ker D$. The trace, now in the kernel of differentiation,
+has rank $3000$. The $58$ unrestricted products give $1624$ independent
+first derivatives of tangent columns. A second differentiation shows
+that all $360$ cofactors of the products in $H$ can be inserted in the
+first image. Thus $3000+1624+360=4984$. At order $179$ we move three
+blocks so as to recover the three missing trace dimensions. A cyclic
+action of order $59$ then certifies the first image. We give the
+weights and the two rank calculations in \sect{sec:examples}.
+The same construction works for $(4,1,1)$ and $(3,2,1)$.
+
+\subsection{Earlier results and scope}\label{sec:prior}
+
+For a single part, Alexander and Hirschowitz~\cite{AH} settled the
+interpolation problem for double points. The partition $(d-1,1)$
+gives the tangential variety of the Veronese. Its exceptional cases
+were described by Catalisano, Geramita and Gimigliano~\cite{CGG}, and
+Abo and Vannieuwenhoven~\cite[Theorem~1.1]{AV} completed the
+classification. For general multiplicities, Catalisano, Chiantini,
+Geramita and Oneto~\cite[Theorems~3.1 and~4.1]{CCGO} treated binary
+forms and second secants. These cases already show the distinction
+between the number of factors and the degree.
+
+At the completely decomposable endpoint $\lambda=(1^d)$, Arrondo
+and Bernardi~\cite{AB} formulated the nondefectivity question away
+from quadrics. Shin~\cite{Shin} related it to star configurations and
+treated low degrees in the plane. Abo~\cite{Abo} completed the plane
+case. Torrance~\cite{TorTh,Tor} developed restriction arguments and
+proved the conjecture for orders at most $35$. Torrance and
+Vannieuwenhoven~\cite[Theorem~1.2]{TV} treated all split cubics and
+all split forms in four variables. For split forms of degree at least
+three, the bounds of Blomenhofer and Casarotti~\cite[Theorem~4.7]{BC}
+give nondefectivity through $N/q-q$ and generic rank at most
+$N/q+q$, where $q=q_n(d)$ and $N=N(n,d)$. The transition between
+independence and spanning requires control at the two integers
+adjacent to $N/q$.
+
+Our companion preprint on secant dimensions of complex Chow
+varieties~\cite{PW} treats precisely the split endpoint. We include
+its restriction argument and the finite checks here in
+\sect{sec:split}. For a mixed partition one cannot in general put a
+single copy of a factor on the cutting hyperplane. The example above
+shows why knowing all the split ranks does not resolve this problem.
+The differential construction treats the multiplicities together.
+
+The ambient space matters. For two factors the Segre--Veronese
+embedding takes values in $\PP(S^aV\otimes S^bV)$, whereas our
+parametrization uses multiplication into $S^{a+b}V$. Even when
+$a=b=1$, multiplication kills $\bigwedge^2 V$. A dimension statement
+in the tensor product gives no general control of that kernel on
+sums of tangents. See Bernardi, Carlini, Catalisano, Gimigliano and
+Oneto~\cite{BCCGO} for the tensor setting. A different projection
+arises for powers of arbitrary forms. Le~\cite{Le} gives a counterexample
+to Propositions~2.15 and~2.16 of Casarotti and Postinghel~\cite{CP}
+as stated, using cubes of ternary quadrics. Neither transfer proposition
+is used here. We compute images and kernels inside the symmetric algebra.
+
+\paragraph{Proof dependencies.}
+The proof is self-contained relative to Terracini's lemma, standard
+algebraic geometry and linear algebra, and three published interpolation
+results. In \sect{sec:classical} these are Alexander--Hirschowitz for
+powers, Abo--Vannieuwenhoven for tangential varieties and
+Torrance--Vannieuwenhoven for split cubics and split quaternary forms.
+No unrefereed preprint, in particular none from 2025 or 2026, is a
+premise. We prove the insertion estimates we use, including the
+version for a hyperplane stabilizer. The accompanying
+program verifies the finite inequalities, induction steps and exact rank
+witnesses. The geometric arguments and the estimates on unbounded
+ranges are proved in the text.
+
+\paragraph{Organization.}
+\sect{sec:plane} proves a ternary interpolation theorem that survives
+truncation. Sections~\ref{sec:derivative}--\ref{sec:counts} turn it
+into a reduction to bounded degree and dimension. Sections~\ref{sec:quartic}--\ref{sec:square}
+handle the quartic, the split endpoint and products with one square,
+and describe the finite rank tests. Sections~\ref{sec:orbit} and~\ref{sec:combine}
+supply the remaining incidence and rank arguments. \sect{sec:coverage}
+assembles the induction.
+
+\section{Tangent spaces and the published base cases}\label{sec:classical}
+
+\subsection{The differential and the critical orders}
+Write $R_d=S^dV$. From here on ranks are affine dimensions, so the
+projective dimension is one less. A general choice means a choice in
+a nonempty Zariski open subset of the relevant irreducible parameter
+space. For $F=\prod_i L_i^{\lambda_i}$ define
+\[
+ C(F)=\langle F/L_i:1\le i\le s\rangle,\qquad T(F)=V C(F).
+\]
+We refer to $C(F)$ as the cofactor space and to $T(F)$ as an ordinary
+tangent block. The charge of a block is the number of dimensions we
+assign it before taking its sum with the other blocks.
+Under the duality with forms on $V$, annihilating $L^e$ means
+vanishing at $[L]$. Annihilating $L^{e-1}V$ means vanishing there
+to order at least two. We therefore call these subspaces a simple
+point and a double point, respectively, in degree $e$.
+
+\begin{lemma}\label{lem:critical}
+For general $F_1,\ldots,F_r$ of type $\lambda$ the affine secant
+dimension is $\dim\sum_j T(F_j)$. Each block has dimension $q_n(s)$.
+Writing $N=N(n,d)$ and $q=q_n(s)$, maximal rank at
+$\lfloor N/q\rfloor$ and $\lceil N/q\rceil$ implies maximal rank at
+all orders.
+\end{lemma}
+\begin{proof}
+This is the differential form of Terracini's lemma~\cite{Ter}.
+The sum map absorbs an arbitrary scalar in each term by rescaling
+one factor. In characteristic zero its generic differential rank is
+the dimension of the closure of its image. The scalar $\lambda_i$
+in each summand of the differential is invertible. If $n\ge2$, cancel
+$\prod_i L_i^{\lambda_i-1}$ in any linear syzygy among the cofactors
+and reduce modulo each $L_i$. Each multiplier is proportional to
+its own $L_i$, and the resulting scalars sum to zero. The block
+therefore has dimension $ns-(s-1)$. For $n=1$ it has dimension one.
+The upper bound is $\min(N,rq)$. Independence passes to sublists
+and spanning to larger lists.
+\end{proof}
+
+\subsection{Small parameters and two parts}
+
+For $n=1$ the affine answer is one, and $d=1$ gives the full space.
+In two variables the cofactors after cancellation span the binary
+space of degree $s-1$, by evaluation at their roots. As the factors
+coalesce at $L$, the tangent spaces tend to $L^{d-s}S^sV$ in the
+Grassmannian. The annihilator of a sum of these limits at distinct
+points consists of binary forms vanishing to order $s+1$ at each
+point. Divisibility by the product of the corresponding powers gives
+the expected rank by Hermite interpolation.
+
+For quadrics put $h=\min(n,sr)$. A square has symmetric rank one,
+and a product of two linear forms has rank at most two. Conversely,
+diagonalization and pairing squares over $\C$ give every symmetric
+form of rank at most $h$. The rank-$h$ stratum has dimension
+$h(n-h)+\binom{h+1}{2}$, by choosing a support and a nonsingular
+symmetric form on it. Comparison with $\min(N,rq)$ gives exactly
+the first row of Table~\ref{tab:exception}.
+
+For one part and $d\ge3$, Alexander--Hirschowitz~\cite{AH}
+gives the expected dimension except at
+\[
+ (n,d,r)=(5,3,7),(3,4,5),(4,4,9),(5,4,14),
+\]
+where the affine answer is $N-1$. See also Brambilla and
+Ottaviani~\cite[Theorem~1.1]{BO}.
+
+\begin{proposition}\label{prop:two}
+Every two-part partition of degree $d\ge4$ has maximal rank in
+every order. For $d=3$ the only two-part defects are those of
+Table~\ref{tab:exception}.
+\end{proposition}
+\begin{proof}
+For $a+b=d$ the tangent at $L^aM^b$ is
+$L^{a-1}M^{b-1}\langle L,M\rangle V$. Set $M=L+tB$ and keep
+the basis $L,B$ of the plane. The limit
+$L^{d-2}\langle L,B\rangle V$ retains all $2n-1$ dimensions and
+is the tangent of type $(d-1,1)$. Take independent limits in the
+different summands. A nonzero minor at the limit gives a nonzero
+minor generically. For $d\ge4$ apply Abo and
+Vannieuwenhoven~\cite[Theorem~1.1]{AV}. For $d=3$ the original
+partition is already $(2,1)$. The same theorem gives the exceptional
+orders $r=n-1$ for $n=3,4,5$.
+
+For completeness the exceptional ranks can be computed directly.
+Put $k=n-1$ and take the repeated factors to be $x_1,\ldots,x_k$.
+The squares times $V$ span $kn$ monomials. In the quotient write
+the other factors as $y+\sum_{j\ne i}a_{ij}x_j$, with $y=x_n$.
+The $k$ columns with multiplier $y$ have distinct pivots $x_i y^2$.
+For every pair $i<j$ the two columns with pivot $x_ix_jy$ leave
+one difference
+\[
+ \sum_{\ell\ne i,j}(a_{i\ell}-a_{j\ell})x_ix_jx_\ell .
+\]
+These differences span the squarefree cubics in the $x_i$ for
+$k=2,3,4$. For $k=2$ there are none, and for $k=3$ one nonzero
+difference suffices. For $k=4$ take $a_{12}=a_{23}=a_{34}=a_{41}=1$
+and all other entries zero. The four consecutive pairs give the four
+distinct monomials up to sign. The ranks are thus
+$kn+k+\binom{k}{2}+\binom{k}{3}=9,19,34$, respectively.
+\end{proof}
+
+Finally, for $\lambda=(1^d)$ we use Torrance and
+Vannieuwenhoven~\cite[Theorem~1.2]{TV} for $d=3$ in arbitrary
+dimension and for $n=4$ in arbitrary degree. The remaining split
+induction is given in \sect{sec:split}.
+
+\section{Interpolation in three variables}\label{sec:plane}
+
+\begin{theorem}\label{thm:plane}
+Let $d\ge s\ge3$ and $\dim V=3$. For every $r\ge1$ a sum of $r$
+general tangent blocks has dimension $\min(N(3,d),r(2s+1))$.
+The partition may vary from block to block, provided the length and
+degree are fixed.
+\end{theorem}
+
+The proof removes one tangent at a time from a diagram of monomials.
+It matters that after each removal the remaining diagram can be compressed
+without increasing the rank to be proved. This also gives the truncated
+systems needed in higher dimensions. A diagram is a finite lower set
+$A$ of nonnegative pairs
+$(i,j)$ with $i+j\le d$. The row indexed by $(i,j)$ takes the coefficient of
+$X_0^{d-i-j}X_1^iX_2^j$. Use $x=X_1/X_0,y=X_2/X_0$ for indexing.
+Row lengths are written in weakly decreasing order starting at $j=0$.
+
+\subsection{A rank test on lower diagrams}
+
+Take $L_k=1+u_k x+v_k y$ in this chart. A generating list of the
+tangent is $F$ together with $xF/L_k,yF/L_k$ for all $k$.
+On a lower diagram division by $F$ is an invertible triangular operation
+since $F(0)=1$. The first column becomes the constant. On each remaining
+row of degree $h=i+j>0$ the other entries are
+\[
+ (-1)^{h-1}\frac{(h-1)!}{i!j!}\,
+ \big(i u_k^{i-1}v_k^j,\ j u_k^i v_k^{j-1}\big).
+\]
+Zero numerators denote zero entries. Up to row and column scalings this
+is the matrix with two entries $(i,j)u_k^i v_k^j$ at the $k$th point.
+The division was for a single tangent on a lower set. Different summands
+need no common divisor.
+
+\begin{lemma}\label{lem:rays}
+For $2s$ distinct nonzero exponent pairs the last matrix has generic
+rank $2s$ precisely when no ray from the origin contains more than $s$
+pairs.
+\end{lemma}
+\begin{proof}
+Necessity follows by proportionality in each point block. To
+prove sufficiency, if one ray contains $s$ pairs, make a fixed change
+of the two columns at each point so that the second vanishes on that
+ray. The two diagonal blocks are square monomial evaluation matrices
+times nonzero row scalars. Each determinant is nonzero by polynomial
+independence, hence so is their product. Otherwise order the exponents by
+distinct real linear weights. The largest pair of independent rows in
+total weight is unique. It consists of the largest row and the largest
+one off its ray. Indeed any independent pair omitting the largest row
+can have one member replaced by that row with strict gain. Expand the
+determinant in the first two columns. The unique maximum gives a
+nonzero coefficient times the smaller determinant, since its two rows
+have nonzero determinant and the remaining ray counts are at most
+$s-1$. Induction finishes the proof, with the empty determinant equal to one.
+\end{proof}
+
+Consequently any lower diagram of $2s+1$ cells in the square
+$[0,s]^2$ is filled by a single general tangent. This also holds for
+smaller lower diagrams in that square. For the latter assertion extend
+the nonzero pairs to $2s$ distinct pairs in the square, which still has
+at most $s$ points on each ray, and use row independence of the gradient
+matrix. The added pairs need not occur as coefficient rows in degree $d$.
+
+\subsection{Two permissible operations}
+
+\paragraph{Deletion.} Give $x,y$ positive weights, breaking ties by an arbitrarily
+small perturbation. In the restriction of a single tangent to $A$, take
+pivot rows in increasing weight order. Scaling the variables by powers of
+a parameter and reducing columns at the pivots gives the coordinate
+space of the pivot rows in the limit. Indeed each normalized column has
+only later nonpivot entries, which tend to zero after scaling. Therefore
+these rows can be deleted if the other tangents are tested on the
+complement. Ranks add as lower bounds by a block minor. In particular a
+lower initial segment of $2s+1$ rows in the square works. In forming that
+segment one may skip all $x^i$, $i>s$. The first $s+1$ pure $x$ rows
+already have rank $s+1$ by the univariate Vandermonde calculation, and
+on the entire axis only the radial and $s$ horizontal columns are visible.
+Every skipped row is dependent on earlier rows. No division by a unit
+on a skew complement is needed.
+
+\paragraph{Compression.} Within each horizontal row of any remaining diagram
+replace the occupied positions by consecutive positions starting at
+zero, preserving their number. The rank of the remaining general
+tangents on the original diagram is at least their rank on this
+compression. To see this, the single shear $X_0\mapsto X_0+cX_1$
+sends a coefficient functional at $(i,j)$ into the span of those at
+$(k,j)$ for $k\le i$, with coefficients
+$\binom{d-j-k}{i-k}c^{i-k}$. At $c=1$ the minor on the first $h$
+positions for $h$ distinct $i$'s is nonzero. After row and column
+rescalings it is evaluation of the falling factorials of orders
+$0,\ldots,h-1$ at those $i$'s. Scaling $X_1$ toward zero on the
+functional side therefore retains exactly the first $h$ positions in
+the limit. This change is common to the remaining tangents, whose
+parameters can absorb any invertible linear change before passing to
+the limit. Vertical compression follows by exchanging variables.
+Horizontal then vertical compression sorts the surviving row lengths
+in decreasing order. All compressed diagrams stay in the degree triangle.
+
+\subsection{Reducing the triangle to a strip}
+
+Write $D=d+1$, $q=2s+1$. Begin with lengths $D,D-1,\ldots,1$.
+While the first length exceeds $s+1$, delete lengths $(s+1,s)$ and
+compress. Use a weight on $y$ larger than the whole range on $x$,
+skipping excess pure $x$ rows. At a step with largest length $k\ge s+2$
+the second length is at least $k-1$. In descending order of processed
+lengths the original $k-1$ is still available when the last $k$ needs
+a partner. Newly generated lengths are strictly smaller than both
+processed lengths. This proves the assertion inductively and both
+lengths stay positive. Thus the height remains $D$.
+
+For a precise count let $F(z)$ be zero for $z\le0$. For $z=D-k+1$
+and $k\ge s+2$, count all row visits of length at least $k$, in
+descending order, including revisits. An odd visit subtracts $s+1$,
+an even one subtracts $s$. Every original length at least $k$ contributes
+once. Revisits come from odd visits at least $k+s+1$ and even visits
+at least $k+s$. Thus
+\[
+ F(z)=z+\lceil F(z-s-1)/2\rceil+\lfloor F(z-s)/2\rfloor .
+\]
+There are $p=\lceil F(D-s-1)/2\rceil$ deletions. The strip area
+$M=D(D+1)/2-pq$ satisfies $M\ge2D-2$.
+
+For the last inequality put $B=s+8/5$. We claim
+$qF(z)\le(z+B/2)^2$ for all integers $z$. This holds for $z\le0$.
+For $z>0$ the two roundings together add at most $q/2$ to the
+bound on $qF(z)$. Substituting the inductive bounds gives
+\[
+ \begin{aligned}
+ qF(z)&\le qz+\tfrac12(z-s-1+B/2)^2+\tfrac12(z-s+B/2)^2+q/2\\
+      &=(z+B/2)^2-\tfrac12\bigl(qB-(s+1)^2-s^2-q\bigr)\\
+      &=(z+B/2)^2-(s-2)/10\le(z+B/2)^2 .
+ \end{aligned}
+\]
+With $h=s/2+1/5$ this yields
+$2M\ge D(D+1)-(D-h)^2-q$. It suffices that
+$(2h-3)D-h^2-q+4\ge0$. For $D\ge15$ substitute $D=\max(15,s+1)$
+since the coefficient is positive. On $3\le s\le14$ the resulting
+quadratic is concave with positive endpoint values. For $s\ge14$
+the quadratic at $D=s+1$ is positive and increasing. The cases
+$s+1\le D<15$ are checked by the exact recurrence in \code{check\_plane}.
+
+\subsection{Balancing the other direction}
+
+Transpose the strip. Its height is at most $s+1$ and its largest length
+$a$ satisfies $2a\le M+2$. While $a>s+1$, write its lengths as
+$a,b,c,\ldots$ with missing lengths zero. Set
+\[
+ L=\max\{s+1,\lfloor(M-2s)/2\rfloor\},\qquad t=\max(0,c-L).
+\]
+We give a deletion leaving every length at most $L$. This suffices to
+repeat, since the new area is $M-q$ and $2\lfloor(M-2s)/2\rfloor
+\le M-q+1$.
+
+If $t=0$, take $s+1$ from the first row and the first $s$ cells in
+the remaining rows in row order. There are enough since
+$M-a\ge a-2\ge s$. The first remainder is at most $L$, the second
+is at most $\max(0,b-s)\le L$, and the others were already short.
+This is a valid weighted deletion as in the preceding subsection.
+
+If $t>0$, then
+\[
+ 3t+(a-c)+(b-c)+\sum_{j\ge3}a_j=M-3L\le 2s+1-L\le s .
+\]
+Here $a_j$ denotes the length in row $j$ starting with $a_0=a$.
+Delete lengths $(s+1,s-t,t)$. The displayed inequality shows that the
+remainders are at most $L$, including the untouched fourth and later
+rows. These are the first allowed rows for weights $4$ and
+$4(s-2t)+1$, after skipping excess horizontal powers. Indeed the last
+selected weight is the maximum of $4s$, $4(s-t-1)+4(s-2t)+1$ and
+$4(t-1)+2(4(s-2t)+1)$. It is strictly below each first omitted
+weight in rows one, two and three since $3t\le s$. The selected
+diagram lies in the square and the rank test applies.
+
+After compression the height never increases. Once both sides are
+at most $s+1$, delete the first $q$ cells in row order and compress
+as long as possible. A last nonempty remainder is filled by one
+more tangent. Each deletion uses exactly one summand and exactly
+$q$ rows. Thus the two critical ranks are both attained. This proves Theorem~\ref{thm:plane}.
+
+\begin{corollary}\label{cor:ternary}
+Under the hypotheses of Theorem~\ref{thm:plane}, the rank after
+applying the same nonzero
+directional derivative $d-e$ times to every tangent is
+$\min\{N(3,e),r(2s+1)\}$ for $0\le e\le d$.
+\end{corollary}
+\begin{proof}
+The same proof works on the degree-$e$ triangle inside the degree-$d$
+coefficient array if $s\le e\le d$, since the shear calculation uses
+$d$ and the row counts use only $e$. If $e<s$ the entire triangle
+already fits in the square. Equivalently this proves the ternary rank
+assertion after applying $d-e$ copies of the same directional derivative
+to all tangent blocks. In coordinates this derivative keeps precisely
+those rows, with nonzero row scalings.
+\end{proof}
+
+\section{Specialization into a derivative kernel}\label{sec:derivative}
+
+Let $H=\ker D$ be a hyperplane of linear forms, where the covector
+$D$ acts by differentiation on symmetric powers. Its kernel in degree
+$e$ is $S^e H$, and $D:R_e\to R_{e-1}$ is onto. The trace in this section consists of the
+columns we can put in the kernel. Its complement is measured by
+differentiation. The construction works even if all parts exceed one.
+
+\subsection{Cofactors in a fixed quotient}
+
+\begin{lemma}\label{lem:cofactor}
+For every fixed quotient of $S^{d-1}V$, the image of a general $C(F)$
+has dimension the smaller of $s$ and the dimension of the quotient.
+The analogous assertion holds for any sublist of the labelled
+cofactors, with $s$ replaced by the size of the sublist.
+\end{lemma}
+\begin{proof}
+Choose $k$ independent dual forms on the quotient for
+$k$ the smaller dimension. Regard them as homogeneous polynomials on
+$V$ via $P\mapsto\varphi(P^{d-1})$. After dehomogenization translate
+the variables by a generic vector $c$ and order monomials by positive
+integral weights separating all exponents in range. The pivot columns
+of the $k$ translated forms are a lower set. Indeed for a nonpivot
+coefficient column $A_\alpha$ write its dependence on earlier columns
+over $\mathbb C(c)$ and differentiate in $c_i$.
+Since $\partial_i A_\beta=(\beta_i+1)A_{\beta+e_i}$, all terms on
+the right are earlier than $\alpha+e_i$, taking out-of-range columns
+as zero. Thus nonpivots are upward closed. Choose an ordinary translation
+retaining the pivots and use row reduction and weight scaling to limit
+to these monomials. These operations are changes of basis and common
+linear changes of input coordinates before the limit. The multinomial
+normalizations in polarization are nonzero row scalings.
+
+On this lower set, in the affine chart $L_i=1+u_i\cdot z$, divide
+each of the $s$ columns by the common unit $\prod L_i^{\lambda_i}$.
+The remaining entries are the coefficients of $1/(1+u_i\cdot z)$.
+Up to nonzero row constants they evaluate the distinct pivot monomials
+at the $s$ general points $u_i$. This has rank $k$. The limiting minor
+proves the claim by openness. In particular the same assertion holds
+after any fixed surjective linear map. Restricting to a sublist replaces
+the number of evaluation points by its size and proves the last assertion.
+\end{proof}
+
+\subsection{Two successive derivative images}
+
+A single derivative controls the contributions outside $S^eH$.
+To decide whether new cofactors in $S^{e-1}H$ are independent we
+must also measure the intersection of the first image with $S^{e-1}H$.
+
+Let $U$ be the span in degree $e-1$ before inserting a list of $f$
+free cofactor blocks lying in $S^{e-1}H$. If $\dim U\ge r_1$ and
+$\dim DU\ge r_2$, the enlarged span has dimension at least
+\begin{equation}\label{eq:free}
+ \min\{r_1+sf,\ N(n-1,e-1)+r_2\}.
+\end{equation}
+Indeed Lemma~\ref{lem:cofactor} in the quotient by $U\cap S^{e-1}H$
+adds the smaller of $sf$ and $N(n-1,e-1)-\dim(U\cap S^{e-1}H)$.
+Now $\dim(U\cap S^{e-1}H)=\dim U-\dim DU$.
+
+For later steps allow a general tangent block in degree $e$ to be
+the image of an original block of degree $d$ by a fixed product $P$
+of $d-e$ covectors. If none restricts to zero on $H$, placing its
+factors in $H$ gives $P T_H(F)$ in the kernel, and $P C_H(F)$ in
+the first projection. The latter follows by applying $DP$ to $xC_H(F)$
+where $Dx=1$. Differentiations commute and a product of nonzero
+directional derivatives is onto in the relevant degrees. The two
+assertions about the same factors may be proved on different special
+fibres. They are open conditions on one irreducible space of choices.
+Throughout, intersections of finitely many nonempty open sets are taken
+only with the indicated common parameters retained.
+
+\subsection{Collinear limits and moving blocks}
+
+Write
+\[
+ J_l(L,A;e)=L^{e-l} S^{l-1}\langle L,A\rangle V\quad(1\le l\le e),
+ \qquad J_0=\langle L^e\rangle .
+\]
+Use zero for a negative index. A block of length $s$ specializes to
+$J_s(L,A;d)$ by placing its factors at $L+c_i t A$ with distinct $c_i$.
+After cancellation the binary cofactors span the full binary power,
+so taking the limit keeps dimension $q_n(s)$. For $DL=0$, $DA=1$,
+$J_l$ has layers $A^j L^{e-1-j}H$ for $0\le j<l$ and one column
+$A^l L^{e-l}$. Consequently the trace in the kernel has dimension
+$m=n-1$ and is $L^{e-1}H$ when $l>0$, or a simple column when $l=0$.
+Its derivative image is $J_{l-1}$, and the second image is $J_{l-2}$.
+For a covector that does not kill $L$, differentiation sends $J_l$
+onto $J_l$ in the next degree whenever the latter has degree at least
+$l$. This follows by taking all complementary coordinates in the kernel
+of the covector and inspecting the monomials.
+
+For a first cut in degree $d\ge s+1$ the following options are available.
+All charges are vector dimensions. Put $p=q_m(s)$ and $q=q_n(s)$.
+
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cllll@{}}
+\toprule
+Count & Position & Trace & First image & Second image\\
+\midrule
+$f$ & All factors in $H$ & $T_H(F)$ & $s$ free columns & $0$\\
+$a$ & Unrestricted & None needed & $DT$ & $D^2T$\\
+$u$ & Transverse $J_s$ & $L^{d-1}H$ & $J_{s-1}$ & $J_{s-2}$\\
+$v$ & Moving transverse & $\langle L^d\rangle$ & Hyperplane in $J_s$ & Contains $J_{s-2}$\\
+$h$ & Moving in $H$ & Binary jet & $J_s$ inside $H$ & $0$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The trace charges in order are $p,0,m,1,s$. A binary jet means the
+span of $L^{d-j}B^j$ for $0\le j<s$. Initially we take $h\le1$.
+\sect{sec:combine} explains when more such motions are useful.
+
+Here is the limiting calculation for the last two rows. It is important
+to recover the lost trace columns even when both kinds of motion occur.
+
+For a moving transverse block use $J_s(L+tA,A;d)$, $DL=0$, $DA=1$.
+Taylor expansion by writing $L=(L+tA)-tA$ gives an available column
+equal to $L^d+O(t^{s+1})$ by truncation through order $s$. For each
+$B$ in a basis complementing $L$ in $H$, truncation through $s-1$
+in $L^{d-1}B$ gives
+\[
+ L^{d-1}B-(-1)^s\binom{d-1}{s}t^s A^s L^{d-1-s}B+O(t^{s+1}).
+\]
+The sign is the negative of the first omitted Taylor term.
+The ordinary columns with positive powers of $A$ still give
+$J_{s-1}$ upon differentiation at zero. Differentiating the order-$s$
+corrections adds $m-1$ directions and yields the indicated hyperplane
+of $J_s$ in degree $d-1$.
+
+In the horizontal motion take independent $L,B\in H$ and $Dx=1$.
+Use the plane generated by $L'=L+t^s x$ and $B$. The $s$ combinations
+\[
+ (L')^{d-j}B^j-(d-j)t^s x(L')^{d-j-1}B^j
+ = L^{d-j}B^j+O(t^{2s}),\qquad 0\le j<s,
+\]
+provide the trace jet. The $x$ columns themselves differentiate to
+$L^{d-1-j}B^j$. The remaining horizontal columns can be taken as
+$(L')^{d-s}B^s$ and $(L')^{d-1-j}B^j C$ for $0\le j<s$ and $C$ in a
+complement to $L,B$ in $H$. Their order-$s$ terms after application
+of $D$ give the complementary columns of $J_s(L,B;d-1)$ inside $H$.
+All the coefficients $d-s,d-1-j$ used here are positive.
+
+Suppose the indicated trace columns have rank $t_0$. Pad them by
+$N(m,d)-t_0$ fixed columns in $S^d H$ so that a basis of that space is
+available modulo $O(t^{s+1})$. Subtract combinations of this basis
+from the other moving columns to remove their constant terms in the
+kernel, then divide by $t^s$. This produces the stated corrections
+without interference from the basis. The stationary columns used for
+the first image need no cancellation. Taking the limit and then
+discounting the padding gives the lower bound
+\begin{equation}\label{eq:cut}
+ t_0+\min\{r_1+sf,\ N(m,d-1)+r_2\}.
+\end{equation}
+Here $r_1$ can be obtained by testing the first image with all moving
+blocks enlarged to $J_s$ and subtracting $v+sh$. For $r_2$ use the
+second-image subspaces directly. The padding is a dimension argument,
+so the trace need not be full. Each rank condition is the
+nonvanishing of a minor on the same space of support and direction data. In particular the one
+horizontal direction must be realizable in $H$.
+
+\section{Four variables}\label{sec:four}
+
+\begin{theorem}\label{thm:four}
+In four variables the expected dimension holds for every
+$d>s\ge3$ and every $r\ge1$.
+\end{theorem}
+
+A second restriction must preserve the ternary calculation. Choosing
+the cutting hyperplanes in one pencil makes the old derivatives
+proportional on each new trace. We then bound the rank of both images
+uniformly in the number of unrestricted tangents.
+
+\subsection{A common line in the subsequent cuts}
+
+For either image test in \eqref{eq:cut}, specialize the supports of all the
+$J$ blocks to general points of a fixed two-dimensional vector space
+$K\subset H$. This restriction is used only in the image tests.
+All subsequent covectors are chosen in the pencil annihilating $K$.
+At each new step choose a hyperplane through $K$ different from the
+kernels of the preceding covectors, and transverse to the displayed
+directions of the $J$ blocks. On this new hyperplane the preceding
+covectors restrict to nonzero \emph{proportional} covectors. Thus the
+ordinary tangent test in three variables is exactly the truncated
+ternary calculation above. The single direction that must belong to
+the first $H$ causes no conflict. Later cuts can avoid it, and in the
+direct tests below one direction in $H$ is allowed.
+
+We call the following data a state. In degree $e$ we have $a$ unrestricted projected blocks and a list
+$\mathcal L$ of lengths of the $J$ blocks, all at most $e$. Let
+\[
+ M_e=N(3,e),\quad N_e=N(4,e),\quad p=2s+1,\quad q=3s+1,
+ \quad w=\sum_{l\in\mathcal L}(3l+1),\quad C=aq+w.
+\]
+At one step put $f$ of the $a$ blocks in the new hyperplane. Each
+positive length in the list gives a double point on the projective
+line of $K$ in the trace. Each zero gives a simple point there.
+For $j=1,2$ the child has degree $e-j$, $a-f$ unrestricted blocks and
+lengths $l-j$ with negative entries dropped. If their lower bounds
+are $r_1,r_2$ and the trace lower bound is $t_0$, the parent bound is
+\begin{equation}\label{eq:recur}
+ t_0+\min(r_1+sf,M_{e-1}+r_2).
+\end{equation}
+The test for a child holds for any fixed preceding covectors in the
+pencil, including repetitions. The fresh ordinary blocks being put
+on the hyperplane have unrestricted original factors there. Formula
+\eqref{eq:free} applies before forming the next child. This is why the reductions
+can be iterated without treating a derivative of an arbitrary tangent
+as an ordinary tangent of lower degree.
+
+\subsection{Tests for the trace and the prescribed blocks}
+
+For $b$ double and $v_0$ simple points on the line at infinity with
+$2b+v_0\le e+1$, the top two degree layers of the affine triangle
+receive lengths $2b+v_0$ and $b$. Indeed on the line one has binary
+Hermite interpolation, and normal derivatives supply the lower layer.
+Coalesce the distinct points toward the $x$ coordinate on the line.
+The limits are the binary initial segments, as follows either by
+Vandermonde interpolation or by taking the annihilator divisible by
+the product of linear factors with the prescribed multiplicities.
+Deleting those monomials leaves rows of lengths
+\[
+ e+1-j-[j<2b+v_0]-[j<b],\qquad 0\le j\le e.
+\]
+The residual row scalings from a repeated derivative do not change
+the deleted coordinate space. If the ternary algorithm succeeds,
+the trace rank is $\min(M_e,fp+3b+v_0)$. One may discard prescribed
+points when only a lower bound is required.
+
+For the initial unprojected ternary trace, put the $u$ double points
+on an affine coordinate line and coalesce. Delete $(2u,u)$ from
+the first two rows, compress, then delete $s$ from the first row if
+$h=1$ by placing the binary jet there. These are successive tests on
+independently variable data. Finally $v$ general simple columns fill
+any remaining room up to their number since pure powers span.
+The resulting bound is $\min(M_d,fp+3u+hs+v)$. The function
+\code{planar\_aux} implements both tests.
+
+Two shortcuts for this function use the strip estimate of \sect{sec:plane}.
+For the line at infinity assume $e\ge40$, $3(b+v_0)\le s+9$.
+For the initial trace assume $e=d\ge100$, $3u\le s$, $d\ge s+1$.
+If the diagram side $D=e+1$ is at most $s+1$, the square test suffices.
+Otherwise the modified row list is componentwise bounded by the full
+triangle. The number of ordinary $(s+1,s)$ deletions cannot increase,
+since subtracting these fixed lengths and sorting is monotone.
+In the first test the positive lengths start at one with no gaps,
+so a partner of length at least $s$ is available whenever required.
+In the second test the lengths $1,\ldots,D-3$ are untouched initially.
+If $D\ge s+3$ this includes $s$, which can be used as partner only on
+the last step with a large row. If $D=s+2$, either the two largest
+lengths are unchanged, or all lengths are already at most $s+1$.
+The jet deletion is possible because the original third row has
+length $D-2\ge s$. After the first phase the area is at least
+$D(D+1)/2-p_0(2s+1)-J$, where $p_0$ is the full triangle deletion
+count and $J\le s+9$ or $J\le2s$ respectively. This is at least
+$2D-2$ by the same strip estimate whenever
+$(2h_0-3)D-h_0^2-(2s+1)+4\ge2J$, with $h_0=s/2+1/5$.
+For the first test at $s=3$ use $3b+v_0\le12$ and, if needed,
+the exact recurrence for $D<80$. For $s\ge4$ substitute
+$D\ge\max(41,s+2)$ in that inequality. In the second test substitute
+$D\ge\max(101,s+2)$. The height is at most $D$ so the balancing argument applies.
+
+For the $J$ list alone, write $b_*=|\mathcal L|$. If $2b_*\le e+1$,
+its charge $w$ is attained. Choose pairwise disjoint projective lines
+spanned by the support and direction in each block, using distinct
+directions modulo $K$ and distinct supports. Enlarge each to the
+full $J_e$. In dual language one must prescribe a form and its first
+normal derivatives on each line. For one chosen line, products of two
+linear forms vanishing on each other line have degree $2(b_*-1)$
+and their restrictions span the whole binary power of that degree,
+since the two lines in each pair are skew. Multiplying by arbitrary
+forms of the remaining degree first supplies all values. Multiplying
+instead by a linear equation of the chosen line and arbitrary forms
+of degree $e-2(b_*-1)-1$ supplies the normal corrections independently.
+This proves the assertion. For a lower bound with more blocks use a
+common transverse direction. At its exponent $i$ the rank is
+$\min(e-i+1,2b_i+v_i)+\min(e-i,b_i)$, where $b_i$ counts $l>i$
+and $v_i$ counts $l=i$. This follows by the same binary calculation.
+The common direction may be a limit of directions outside the original
+hyperplane. In both tests a single direction prescribed in that
+hyperplane is allowed.
+
+\subsection{A uniform bound for the rank}
+
+Here is the numerical induction used to avoid enumerating large
+matrices. For all $a$ in one state prove
+\begin{equation}\label{eq:allow}
+ 3\operatorname{rank}\ \ge\ \min\{3C,3N_e,2C+N_e-G_e\}.
+\end{equation}
+A value $G_e$ is an error allowance, and only a small one will be
+useful. For the initial bound require $2|\mathcal L|\le e+1$.
+A filling count for unrestricted blocks alone is
+\[
+ F_e=\sum_{i=0}^e \lceil M_i/p\rceil.
+\]
+Indeed put the last $\lceil M_e/p\rceil$ on the next hyperplane.
+The truncated ternary theorem fills its kernel, and the rest fill
+after one derivative by induction, starting at constants.
+The generic rank as a function of $a$ is concave on the integers.
+Fix the prescribed spaces and take two fresh independent choices of
+one more block. The dimension increase for the second cannot exceed
+the increase it would give without the first. Generic dimensions can
+be attained simultaneously in these three lists. Thus interpolation
+between $(0,w)$ and $(F_e,N_e)$ proves \eqref{eq:allow} for
+\[
+ G_e=\max\{N_e-w,\ 2(w+qF_e-N_e)\}.
+\]
+One can replace $F_e$ by any smaller proved filling count. In the
+calculation a list with prescribed blocks can use the unrestricted
+case of \eqref{eq:allow}, at $\lceil(2N_e+G_e^{\mathrm{pure}})/(2q)\rceil$.
+This case is proved first and uses only the displayed $F_e$.
+
+Let $z$ be the charge on the new hyperplane of the prescribed
+blocks, $\beta$ the corresponding charge on the next step, so that
+$w_1=w-z$, $w_2=w-z-\beta$. When both children have bounds \eqref{eq:allow} and
+the ternary auxiliary test is available, set
+\[
+ t=\lfloor(M_e-z)/p\rfloor,\qquad U=M_{e-1}-\beta .
+\]
+If $t\ge0$ and $U\ge s\lceil(M_e-z)/p\rceil$, a second valid allowance is
+\begin{equation}\label{eq:improve}
+ \max\{3(p-1),\ G_{e-1}+2(p-1)-st,\
+ G_{e-2}+2(p-1)+2(s(t+1)-U)\}.
+\end{equation}
+Use the smaller of the two valid allowances.
+
+For the proof, if $a\le t$, put all $a$ on the hyperplane.
+The prescribed lists are independent and $sa+\beta\le M_{e-1}$,
+so \eqref{eq:recur} gives independence. Otherwise take $f=t$ for $C\le N_e$ and
+$f=\lceil(M_e-z)/p\rceil$ for $C>N_e$. Write $\delta=fp+z-M_e$,
+$\delta_+=\max(0,\delta)$, $\delta_-=\max(0,-\delta)$.
+The child charges are $C_1=C-M_e-\delta-sf$, $C_2=C_1-\beta$.
+Substitution of \eqref{eq:allow} into three times \eqref{eq:recur} gives the minimum of the
+following six numbers with $A=2C+N_e$.
+\[
+\begin{aligned}
+ &3C-3\delta_+, &&3C+3(U-sf)-3\delta_+,\\
+ &3N_e+3sf-3\delta_-, &&3N_e-3\delta_-,\\
+ &A+sf-2\delta_+-\delta_--G_{e-1},\quad
+ &&A+2(U-sf)-2\delta_+-\delta_--G_{e-2}.
+\end{aligned}
+\]
+For the last row use \eqref{eq:improve}. In the first two rows $U\ge sf$. If $C\le N_e$, then
+$\delta_+=0$ and $2C+N_e-G_e\le3N_e-3\delta_-$. If $C>N_e$,
+then $\delta_-=0$ and $2C+N_e-G_e\le3C-3\delta_+$.
+This proves the bound for the second allowance.
+
+\subsection{The two critical ranks}
+
+For $d>s\ge3$, take
+\[
+ f=\lfloor M_d/p\rfloor,\quad j=M_d-pf,\quad h=[j\ge s],
+ \qquad 3u+v=j-hs,\quad 0\le v<3.
+\]
+Thus $b=h+u+v\le s/3+3$. Put $a=r-f-b$. For the first test in \eqref{eq:cut}
+use lengths $s$ repeated $h+v$ times and $s-1$ repeated $u$ times.
+For the second use length $s-2$ repeated $u+v$ times. Denote their
+allowances by $G',G''$. It suffices that $a\ge0$ at the floor,
+that the initial ternary test succeeds, and that
+\begin{equation}\label{eq:targets}
+ G'\le sf-v-sh,\qquad
+ G''\le 2(M_{d-1}-sf-hp-3u-5v).
+\end{equation}
+Indeed at $rq=N_d$ the first enlarged charge is
+$N_{d-1}-sf+v+sh$. The second charge is
+$N_{d-2}+M_{d-1}-sf-hp-3u-5v$. Both charges change by $rq-N_d$
+from these expressions. In the first test \eqref{eq:allow} gives independence at
+the floor and at least the required rank at the ceiling. In the
+second test it gives spanning at the ceiling and at most the allowed
+shortfall at the floor. Substitute in \eqref{eq:cut}.
+
+\subsection{Summing the bounds over the degree}
+To dispense with an unbounded recursion, we bound the decrease in
+each of the two recursive terms of \eqref{eq:improve}. Let
+\[
+ E=\max(40,2b-1,\lfloor d/3\rfloor),\quad
+ I=N_{E+1}+2b(3E+4)+2(E+2)q,\qquad
+ c_i=sM_i/p-6s-2d-20 .
+\]
+For $d\ge100$, assume $E+1<d-2$, $c_{E+1}\ge0$ and
+\begin{equation}\label{eq:sum}
+ I\le (s/p)(N_{d-2}-N_{E+1})-(6s+2d+20)(d-3-E).
+\end{equation}
+Then both allowances are at most $6s$. At $E,E+1$ use the initial
+bound with $q/p<3/2$, $w\le b(3e+1)$, giving at most $I$. For larger
+degrees $z,\beta\le3b\le s+9$, and
+\[
+ st\ge sM_e/p-(s+9)/2-s,\qquad s(t+1)\le M_e/2+s .
+\]
+The nonnegativity of $c_e$ ensures $M_e\ge 12s+4d+40$, hence
+$U\ge s(t+1)$. In \eqref{eq:improve} the two descendant terms decrease by at
+least $c_e$ and $c_e+c_{e-1}$ respectively. For the latter use
+$2M_{e-1}-M_e=M_e-2(e+1)$. Induction gives
+$G_e\le\max(6s,I-\sum_{i=E+2}^e c_i)$. This proves the estimate.
+
+For $d>5000$ one may uniformly use $E=\lceil0.67d\rceil$ in the
+preceding argument if $s>d/2$, and $E=\lceil0.4d\rceil$ otherwise.
+These choices are at least $2b-1$ and $40$. To spell out the bounds,
+$E+4\le0.671d$ or $0.401d$, respectively, and
+$2b(3E+4)+2(E+2)q\le 9d^2$. Thus $I/d^3$ is bounded above by
+$0.671^3/6+9/5000$ or $0.401^3/6+9/5000$.
+For \eqref{eq:sum} the corresponding lower bounds for the right side divided
+by $d^3$ are
+\[
+ 0.499(1-0.671^3)/6-9/5000,\qquad
+ (3/7)(1-0.401^3)/6-9/5000 .
+\]
+Here $N_{d-2}\ge d^3/6- d/6$, with the linear error absorbed by
+the slack in $9d^2$. Both comparisons are strict. Also
+$c_{E+1}\ge (3/7)(0.4d)^2/2-8d-20>0$.
+Finally $sf\ge3M_d/7-s$, $sf\le M_d/2$ and $b\le s/3+3$ give
+\eqref{eq:targets} and $f+b\le\lfloor N_d/q\rfloor$ directly.
+
+\subsection{The bounded degrees}
+For $401\le d\le5000$, \code{bandcheck} tests \eqref{eq:sum} on intervals of $s$,
+using the lower endpoint for $s/p$ and the upper for $p,q,b$
+when an upper bound is needed. It uses the resulting common $E$
+and checks \eqref{eq:targets} with $6s$ in place of each allowance, and the budget
+for $a$. On short intervals it can test \eqref{eq:sum} separately or compute
+\eqref{eq:improve} at every step. For $4\le d\le400$, the program uses \eqref{eq:sum} only
+from degree 100 and can revert to \eqref{eq:improve} or a direct recursion.
+
+The direct recursion \code{four\_target} tests a requested lower bound $X$.
+It accepts an already proved bound, \eqref{eq:allow}, the prescribed blocks alone,
+or a single ordinary block when $s\ge N(4,e-1)$. For the last test take an affine chart with base $L$ outside
+every preceding kernel. On all monomials through order $e-1$
+the cofactors have full rank by the reciprocal evaluation calculation.
+Multiplication by all variables gives full rank through order $e$.
+Scale the complementary variables toward zero and retain the pivot
+columns through this order. The limit contains
+$L^{d-e}S^eV$. Differentiation by the preceding covectors maps this
+space onto $S^eV$, triangularly in complementary degree with nonzero
+diagonal since none kills $L$.
+For \eqref{eq:recur} the two requested child ranks are $X-t_0-sf$ and
+$X-t_0-M_{e-1}$. At the root it allows any admissible $f,u,v,h$
+with $a=r-f-u-v-h\ge0$, adding $v+sh$ to the first child request.
+Only successful derivations give lower bounds. All ordinary cuts
+decrease $e$, and the interpolation test at the same $e$ uses only a
+previously proved table. The nine remaining formats are checked
+by the ordinary tangent matrices of \sect{sec:matrix}. This completes
+the proof of Theorem~\ref{thm:four}.
+
+\section{Propagation in the number of variables}\label{sec:propagation}
+
+It remains to pass from four variables to an arbitrary number of
+variables. Our aim is a propagation criterion which, once true in one
+dimension, stays true in every larger dimension. We call the triple
+$(n,d,s)$ a format. Neither the criterion nor the bounds on the finite
+set of formats left by it depend on the individual exponents.
+
+\subsection{Inserting general subspaces}
+
+Our argument adapts the stationarity method of Blomenhofer and
+Casarotti~\cite[Lemma~3.2 and Theorem~4.7]{BC}. Their lemma treats
+a stationary intersection in an irreducible module and their theorem
+applies it to Chow varieties. For several families see also their
+bounds for joins and diagonal stationarity
+\cite[Theorem~3.3 and Lemma~3.6]{BCJ}. Here we need to insert
+members one at a time after differentiation. The stabilizer of
+$H$ acts reducibly, so we use surjectivity of a second derivative
+to rule out a proper stationary sum. We give the complete argument.
+
+\begin{lemma}[Insertion]\label{lem:insert}
+Let $e\ge1$. Let $U\subset R_e$ be the sum of independently general members of
+irreducibly parametrized families of subspaces. Let $W$ be a fresh
+general member of dimension $k$ of such a family. Assume that every
+family is invariant under the same group and that $M_0$ bounds all
+individual dimensions. Take either $\mathrm{GL}(V)$ or the stabilizer
+of $H=\ker D$ in $\mathrm{GL}(V)$. In the latter case assume
+$DU=R_{e-1}$.
+
+Then
+\begin{equation}\label{eq:insert}
+ \operatorname{codim}U>(k-1)M_0\quad\Longrightarrow\quad U\cap W=0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+When $U$ is proper and the
+generic intersection is positive, adding one more general space
+of some type already present to $U$ must strictly increase
+$\dim(U\cap W)$. Otherwise exchange the members in
+one general list for those in another general list one by one. At each
+exchange the two intersections in a fixed general $W$ lie in the
+intersection for the enlarged list, of the same dimension. Thus both
+lists have the same intersection in $W$. This holds on a dense open
+set of pairs, since only finitely many intermediate lists are required.
+The intersection of \emph{all} sums on the invariant open set of maximal
+rank therefore contains a nonzero subspace. Indeed membership of a
+fixed vector is closed there by minors.
+
+In the first case no nonzero proper invariant subspace exists.
+Diagonal substitutions extract monomials by interpolation and shears
+transfer exponents. In the second case the same substitutions within
+$H$, together with $x\mapsto x+L$ for $Dx=1$ and $L\in H$, show that
+every nonzero invariant subspace contains $S^e H$. This and the
+hypothesis on $DU$ force $U=R_e$. Thus the strict increase holds.
+Iterate it, retaining surjectivity in the second case. At most $k-1$
+enlargements fill. The total dimension added is at most
+$(k-1)M_0$, proving \eqref{eq:insert}.
+\end{proof}
+
+\begin{corollary}\label{cor:room}
+For a single $\mathrm{GL}(V)$-invariant family of $k$-planes, the
+room before the first smaller increment is at most $k(k-1)/2$.
+Also $a$ members fill whenever
+$ak\ge N(n,e)+k(k-1)/2$.
+\end{corollary}
+\begin{proof}
+Before the sum fills, successive positive increments smaller than $k$
+strictly decrease by the exchange argument. Their sum is at most
+$1+\cdots+(k-1)$. This bounds the remaining codimension just before
+the first smaller increment. If $a$ members have not filled, their
+total loss from full increments is also at most $1+\cdots+(k-1)$.
+\end{proof}
+
+\subsection{Projected tangents and the insertion bounds}
+
+Let $q=q_n(s)$, $d>s\ge3$ and $n\ge4$. General first images of $a$ ordinary blocks
+are independent if
+\[
+ N(n,d-1)-(a-1)q>q(q-1)/2.
+\]
+Specialize each to the collinear limit with $DL\ne0$. Its image
+is a general $J_s$ in degree $d-1$, a family invariant under the full
+linear group. Apply the one-family bound there.
+
+In degree $e=d-2$ the second images fill for $d=4$ and $a\ge n$ by
+specializing to spaces containing $L^3V$ before differentiation.
+With $DL\ne0$ their second
+images contain $LV$ and $n$ such $L$ span $V$. For
+$d\ge5$ the following suffices.
+\begin{equation}\label{eq:second}
+ aq\ge N(n,e)+q(q-1)/2 .
+\end{equation}
+For $s\le e$ use the same collinear limit. For $s=e+1$ construct
+a different limit of dimension $q$. In a plane of three variables
+choose the affine chart based at $L$ and take all factors there.
+The block is the direct sum of the ternary block and $n-3$ copies
+of its cofactor space times the remaining variables. Scale the two
+affine variables with weights just perturbing total degree.
+The first $2s+1$ positions of the triangle are pivots by the gradient
+test, since $N(3,e)\ge2s+1$ for $e\ge3$, and these positions lie in
+the square. The first $s$ positions are cofactor pivots by reciprocal
+evaluation and have degree at most $e-1$, since $N(3,e-1)\ge s$.
+The limit has precisely these monomials in the respective summands.
+Their complementary exponents form a lower set of total degree at
+most $e$, including the extra variable in each cofactor summand.
+For any frame with $DL\ne0$ the second derivative maps the limit onto
+the very same set in degree $e$. Its matrix is triangular in complementary
+degree with nonzero diagonal. The resulting spaces sweep a dense
+part of a full linear group orbit. Apply the spanning version of \eqref{eq:insert}
+to this orbit to obtain \eqref{eq:second}.
+
+\subsection{Propagation with auxiliary double points}
+
+Write $B=L^{d-1}V$. Suppose in $m=n-1$ variables we know independence
+of $f$ ordinary blocks and $b$ general $B$ blocks. Write
+\[
+ p=q_m(s),\quad M=N(m,d),\quad v=M-pf-mb,\quad R=N(n,d-1).
+\]
+At the next dimension seek $r$ ordinary blocks and $j$ double
+points with $0\le j\le b$. Use $f$ ordinary blocks on $H$, $u=b-j$
+transverse, $v$ moving transverse, and $a=r-f-u-v$ unrestricted.
+Put the $j$ double points on $H$. Each contributes a double point
+in the trace and one free power to the first image. The trace fills
+by the hypothesis and the $v$ simple powers. The free powers and
+cofactors have total charge $F=sf+j$. Put
+\[
+ E=rq+jn-N(n,d),\qquad C_1=aq+qv+(q-m)u=R+E-F+v .
+\]
+Require spanning by the $a$ second images as above. First insert
+the $a$ first images by the one-family test, then the $v$ enlarged
+$J_s$ and then the $u$ blocks $J_{s-1}$, all supported on $H$ for
+these last two batches. These families and the projected ordinary
+family are invariant under the stabilizer of $H$. The second-image
+test makes \eqref{eq:insert} applicable for both batches. Before the last member of each nonempty batch, the strict
+codimension tests are
+\[
+ R-(a+v-1)q>(q-1)q,\qquad R-C_1+q-m>(q-m-1)q ,
+\]
+respectively. After discounting $v$ and
+inserting the $F$ free columns, \eqref{eq:cut} gives rank at least
+$M+\min(R,R+E)$. The function \code{extend} tests these inequalities
+at the floor of $(N(n,d)-jn)/q$ for $j>0$ and at both critical
+values for $j=0$. Section~\ref{sec:refine} gives two sufficient
+alternatives when some of the supports can be moved into $H$ together.
+Testing a restricted set of $j$'s never certifies a failure of maximal rank.
+
+To start a chain, take $b=\lfloor M/m\rfloor$, $f=0$ in $m=5$
+variables for $d\ge5$, or $m=6$ for $d=4$. Alexander--Hirschowitz
+gives independence, including for a restart at any larger $m$.
+After a success retain $j$ as the next $b$ and use the proved floor
+as $f$. A restart makes no assertion about dimensions skipped.
+The function \code{first\_tail} reports the start of a proved infinite
+interval, after reaching $j=0$ and the following uniform test for
+the next step.
+
+\subsection{An interval extending to all larger dimensions}
+For the uniform test take $b=j=0$ and $f=\lfloor M/p\rfloor$.
+Set $P=M/m$. It suffices that
+\begin{equation}\label{eq:tail}
+ m\ge4,\qquad P\ge q^2+4q,\qquad md\ge3(m+d-1).
+\end{equation}
+Indeed $P-s\le sf\le4P/3$, $0\le v<p$, $|E|<q$, and
+$N(m,d-1)\ge3P$. Thus
+\[
+ aq=R+E-sf-(q-1)v\ge N(n,d-2)+5P/3-q-q^2 .
+\]
+This implies \eqref{eq:second}, or $a\ge n$ for $d=4$ since $q\ge n$.
+The room before the last member of the first two batches together
+is $sf-E-v+q>q(q-1)$, using $p=q-s$. This proves both insertion
+tests. Once true, \eqref{eq:tail} persists with increasing $m$, since $P$ grows
+by $(m+d)/(m+1)\ge((m+1)/m)^2$ and $q$ grows by at most $(m+1)/m$.
+At $m=4$, $P=(d+1)(d+2)(d+3)/24$ and $q\le4d$. For $d\ge500$,
+$d^3/24>16d^2+16d$ and the last inequality in \eqref{eq:tail} holds.
+Thus only $d<500$ can require additional tests. For every such pair
+$(d,s)$ the finite computation reaches a start for the infinite interval.
+
+\section{Projected rank bounds in higher dimension}\label{sec:counts}
+
+Here are the rules for the routine \code{capboth}. They avoid building the
+large ambient matrices in most of the finite range. In a projected
+state of degree $e$, the cost of an unrestricted block is always
+$q=q_n(s)$, even if the actual image can have smaller dimension.
+
+\subsection{Prescribed lines}
+
+The pencil construction for \eqref{eq:recur} works in all dimensions $n\ge4$
+with $K$ of dimension $n-2$. In the trace the old covectors are all
+proportional and the prescribed points lie on their common kernel.
+A pure projected state has unrestricted blocks only. In dimension
+three it has the exact truncated rank proved above. In dimension four
+with $e>s$ we may use the four-variable proof in degree $e$ whenever
+it uses no direct ordinary matrix in that degree. Indeed it works
+with any preceding product of covectors in the pencil. The initial
+ternary test has a repeated derivative. Normalize the affine chart so
+this direction differentiates $X_0$. The repeated derivative rescales
+rows and commutes with $X_0\mapsto X_0+cX_i$, the complementary
+scalings, and the exchanges of $X_1,X_2$. Hence the initial double
+point deletion and subsequent horizontal jet deletion still work.
+To use the motions at the new first cut one first realizes $J_s$
+in degree $e$ by the collinear limit and differentiation for supports
+avoiding the old kernels. On the new hyperplane this is a dense
+condition. After the motions one can specialize supports into $K$
+in the two image tests by openness, using the resulting $J$ spaces
+directly. This explains the exclusions in \code{proj4}.
+
+Let $B(n,e)$ count how many general full $J_e$ spaces in degree $e$ with one point of each line in
+$K$ we can certify as independent. For $e\ge1$ it is at least $\lfloor(e+1)/2\rfloor$ by the skew
+line proof. Use this value in four variables and set $B(n,0)=0$.
+For $n\ge5$, $e\ge2$, put
+\[
+ t=\lfloor e/2\rfloor,\qquad c=B(n-1,e-1),\qquad
+ b=\min\{B(n,e-2),tc\},\qquad k=c-\lceil b/t\rceil .
+\]
+Then $b+k$ is another valid limit, as used in \code{line\_budget}.
+
+To verify it, choose a hyperplane $H'$ transverse to $K$ and put
+$k$ lines inside $H'$, meeting $K\cap H'$. The other $b$ lines meet
+$H'$ at independently general points and pass through general points
+of $K$ outside $H'$. They are general among the required lines.
+Cut by the covector of $H'$ twice. In degree $e$ the kernel contains
+
+\begin{itemize}
+\item $k$ full line spaces inside $H'$,
+\item $b$ double points of $H'$ at the intersections with the other lines.
+\end{itemize}
+
+In the first image the inside lines give their ordinary binary powers
+of degree $e-1$ and the outside lines give full line spaces in degree
+$e-1$. In the kernel of the second cut we therefore have the $k$
+binary powers and $b$ double points of $H'$ in degree $e-1$. In the
+second image we have $b$ full line spaces in degree $e-2$.
+
+Both kernel lists are independent. For either test, group the $b$
+points by at most $t$ on each of $\lceil b/t\rceil$ additional
+general lines meeting $K\cap H'$. In either degree $i=e-1,e$ the
+double points within one line are independent by binary interpolation
+since $2t\le i+1$. They lie in its full line space. The $c$ full
+line spaces are independent by induction in degree $e-1$, and also
+in degree $e$. For the latter monotonicity, a relation among the
+degree-$e$ spaces can be differentiated by any covector, giving a
+relation in degree $e-1$ on the same lines. Each individual term
+therefore has all derivatives zero. The second image is independent
+by induction in degree $e-2$. For an inside line the two kernel
+charges sum to $((n-2)e+1)+e$, and for an outside line the charges
+sum to $2(n-1)+((n-1)(e-2)+1)$. Each is $q_n(e)$. This counts the
+two kernels that would be lost by looking only at the second image.
+
+Shorter $J_l$ lie in the full line spaces. The one horizontal
+direction in the first test of \eqref{eq:cut} is permitted here. Indeed a common
+change of frame preserving $K$ can send the direction modulo $K$ of
+one of the general lines into $H/K$. Equivalently the free choice of
+the pencil's original member can be made after the line test. The
+line test uses no ordinary projected blocks. In the recursive
+bounds the same direction can be retained, since each new member
+of the pencil can be chosen transverse to it.
+
+\subsection{Independence and filling counts}
+
+For a fixed list of prescribed blocks of charge $w$, store two
+integers $l,h$ proving independence at $l$ ordinary blocks and spanning
+at $h$. By concavity a lower bound $L(a)$ is $w+qa$ up to $l$,
+then the chord from $(l,w+ql)$ to $(h,N(n,e))$ rounded up, then
+$N(n,e)$. Use the common value if $l=h$. The functions \code{caps},
+\code{lowrank}, \code{mincount} store, evaluate and invert this bound.
+
+For pure states in four variables through $e\le s$, \code{pure\_four\_slots}
+can tabulate \eqref{eq:recur} directly for successive $a$ up to spanning. The base
+uses the one-block test above, and the recurrence tries $f$ near
+$\min(a,\lfloor N(3,e)/(2s+1)\rfloor)$, also retaining the previous
+lower bound for $a-1$. In particular a filling count is reached by
+putting $\lceil N(3,e)/(2s+1)\rceil$ on the hyperplane and a filling
+list in the first image. Two counts $l,h$ so obtained give the
+allowance $\max(N(4,e)-lq,2(hq-N(4,e)))$ in \eqref{eq:allow} by the chord argument.
+One can also use \eqref{eq:allow} with the pure allowance from \eqref{eq:improve} to get counts,
+or use direct line matrices as specified below.
+
+For a general step write $m=n-1$, $p=q_m(s)$,
+$U=N(m,e-1)$, and retain $z,\beta$ as the first two trace charges
+of the prescribed list. The ordinary count does not include that
+list. Let $t_l,t_h$ be independence and filling counts in the trace,
+and let $L_1,L_2$ denote the two child bounds.
+
+\begin{itemize}
+\item For independence take $f\le t_l$ with $j=U-\beta-sf\ge0$. Use
+  any $k$ no larger than the first child's independence count with
+  $L_2(k)\ge w-z-\beta+qk-j$. Substitution in \eqref{eq:recur} gives independence
+  at $f+k$.
+\item For spanning take $f=t_h$, then any $k$ filling the second child
+  and satisfying $L_1(k)\ge N(n,e-1)-sf$. This gives spanning at
+  $f+k$.
+\end{itemize}
+
+These are exactly the updates of \code{capstep}. The lower-bound search
+is monotone since the chord slopes lie between zero and $q$.
+The initial independence count zero for the prescribed list follows
+from the line bound. A pure filling list suffices for the initial
+upper count, and in pure states one can always add the pure trace
+and pure first-image filling counts. Each step uses already established
+bounds in smaller dimension or degree. In \code{jetcaps} the two possible
+lengths are $e-o$ and $e-o-1$ for a fixed offset $o$.
+A positive length contributes $m$ in the trace, zero contributes one,
+and a negative length contributes zero. These rules after decrement
+give $\beta$ as well. The code skips degrees exceeding the line budget.
+
+\subsection{The trace with points at infinity}
+
+Here are details of \code{edgecap} and \code{edge4}, which supply the lower
+count in the trace. In this paragraph let $n$ denote the dimension of
+the trace currently under test. There are $b$ double and $v_0$ simple
+points on the hyperplane at infinity, with preceding covectors
+proportional to its equation. The prescribed points themselves are
+independent as the trace subspaces of a list covered by the line
+budget. A second type of call has just simple points on the common
+codimension-two subspace of a pencil, with old covectors in that
+pencil. Their independence follows by ordinary interpolation up to
+$N(n-2,e)$ points. The code checks the size on descent, or uses the
+binary capacity inequality in the last ternary cut.
+
+One basic lower count uses pure independence in degree $e-2$.
+Differentiate twice along a covector killing the supports, annihilating
+all prescribed points. In the all-simple case one differentiation
+suffices. For a stronger test, choose a codimension-two subspace
+inside the hyperplane at infinity, specialize the points into it
+and use a fresh hyperplane through it. In the all-simple pencil case
+use the already fixed subspace. The trace has the same numbers of
+double and simple points, now in one fewer variable. In dimensions
+above four the code only descends when the new number of points
+fits the line budget in that smaller ambient dimension. Indeed double
+points in a space of dimension $m$ with supports on a hyperplane there
+can be specialized to $J_1$ spaces on a codimension-two subspace there.
+In four variables the ternary trace is tested by \code{planar\_aux}.
+The first image has just $b$ simple points on the common subspace.
+The second has none. Thus we can use the independence update with
+$w=nb+v_0$, $z=(n-1)b+v_0$, $\beta=b$. In \code{edge4} a sufficient
+second-image test for $k$ is
+\[
+ qk\le\min(N(4,e-2)+j,\ N(4,e-2)+3j-G_{e-2})
+\]
+by \eqref{eq:allow}. A previously proved independence count works too.
+
+\subsection{Using the counts at the original degree}
+
+In addition to $r$ ordinary blocks allow $b_0$ general double points
+and $j_0$ general binary jets of length $s$, each spanned by
+$L^{d-i}A^i$ for $0\le i<s$. Place these extra objects on the
+hyperplane. They contribute $mb_0+sj_0$ in the trace and $b_0$
+free powers in the first image. With the choices $f,u,v,h,a$ of
+\eqref{eq:cut}, the trace uses the next lower dimension with $f$ ordinary,
+$b_0+u$ double points and $j_0+h$ jets, followed by the $v$ simple
+powers. In the final ternary test \code{plane\_free} deletes each jet by
+taking the first $s$ cells on the axis, then each double point by
+taking lengths $(2,1)$, compressing after each deletion. The ordinary
+diagram argument applies to the remainder. The positions and directions
+are independently variable for these successive tests.
+
+Write $t_0=\min(N(m,d),fp+m(b_0+u)+s(j_0+h)+v)$ and
+$X=\min(N(n,d),rq+nb_0+sj_0)$. The required bounds on the two
+images with the same lists as in \eqref{eq:targets} are
+\[
+ X-t_0-sf-b_0+v+sh,\qquad X-t_0-N(m,d-1).
+\]
+The second test can also drop all prescribed blocks. These are the
+tests of \code{caproot}, with \code{four\_target} in dimension four. The calls
+for the initial trace decrease dimension and the image tests use the
+projected counts independently. No claim about projected ranks is
+deduced from the success of an unprojected matrix test.
+
+\section{The mixed quartic}\label{sec:quartic}
+
+\begin{theorem}\label{thm:quartic}
+For $\lambda=(2,1,1)$ all orders in all dimensions have the expected rank.
+\end{theorem}
+This is the last mixed quartic after Proposition~\ref{prop:two}.
+
+Here the cut is reduction modulo a linear form $x$, with residual
+obtained by dividing the part in $(x)$ by $x$. Trace rank plus
+residual rank equals total rank. The private square in a group is
+useful because the residual of a cut through a unit factor is a
+tangential cubic, with known generic interpolation. We give the
+specializations and charges for the integer search. In this section
+$B$ as a letter in a product denotes a linear form.
+
+\subsection{Spaces with common factors}
+
+Use $D_k=k(k-1)/2$. In degree four use the following list.
+The arguments $a,b,z,g,h$ of \code{quartcost} count ordinary spaces,
+multipliers, paired multipliers and the two lists of group sizes.
+An empty list is written $\varnothing$. Sums over a list count each
+entry with its multiplicity.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Space & Generators & Charge in $n$ variables\\
+\midrule
+Ordinary & $T(A^2BC)=ABC V+A^2B V+A^2C V$ & $3n-2$\\
+Multiplier & $A^2C V$ & $n$\\
+Paired multiplier & $A^2\langle L,M\rangle V$ & $2n-1$\\
+Group $G_k$ & $\sum_i T(A_i^2BC)$ & $k(3n-2)-D_k$\\
+Group $H_k$ & $\sum_i A_i^2C V$ & $kn$\\
+Special space & $A^2\langle A,C\rangle V$ & $2n-1$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+In degree three the ordinary, power and group spaces for \code{cubcount}
+are $T(A^2C)=AC V+A^2V$, $A^2V$, and $\sum_i T(A_i^2C)$ with
+charges $2n-1,n,k(2n-1)-D_k$ respectively.
+Each group here has $k<n$. For the cubic group, $C\sum A_i V$
+has dimension $kn-D_k$. Modulo $C$ the other generators give
+$k(n-1)$ dimensions, since the $A_i$ can be coordinate variables
+there and their squares times variables have disjoint supports.
+This proves its charge. For $G_k$ first use $B$ times the cubic
+group and then reduce modulo $B$. The extra $C\sum A_i^2 V$ gives
+$k(n-1)$ further dimensions by the same argument. The charge for
+$H_k$ follows directly. For any plane the dimension of the plane
+times $V$ is $2n-1$ by counting degree-two monomials.
+
+\subsection{Cubic tests}
+
+All the cubic tests requested in the search are for independence,
+in $n\ge6$. Without groups, powers alone are handled by
+Alexander--Hirschowitz. If enlarging every power to an ordinary space
+fits, use Proposition~\ref{prop:two}. Otherwise one may
+insert the powers after the ordinary list by \eqref{eq:insert}, testing the room
+before the last power against $(n-1)(2n-1)$.
+
+To remove a group of size $k$, put its $C=x$. Its trace consists
+of $k$ powers, and its residual contains $\sum A_i V$ of dimension
+$kn-D_k$. Other ordinary spaces and powers restrict unchanged in
+type, with two free cofactor columns and one free power respectively
+in the residual. Each other group of size $i$ gives its trace group
+and $2i$ residual columns $A_j^2,A_j C$. These sets for different
+groups are independent modulo $\sum A_iV$ when the sum of $i+1$
+over the other groups is at most $n-k$. Indeed use disjoint
+coordinate sets in the quotient. Insert the free columns last.
+The trace is tested recursively in dimension $n-1$ and the residual
+charge is checked against $N(n,2)$. The two charges sum to the input
+charge. For all cuts here and below the generality needed in the
+two tests holds separately on the same irreducible parameter space,
+so the two open conditions intersect.
+
+\subsection{Cutting a quartic list}
+
+Here $m=n-1$. A general ordinary space has an ordinary trace and
+three free cofactor columns in the residual. With $B=x$ it has
+a multiplier trace and an ordinary cubic residual. A general
+multiplier restricts to a multiplier and has a free product
+$A^2C$ in the residual. This product spans the space as the parameters
+vary since it can specialize to a cube. With $C=x$ the trace vanishes
+and a power remains. A paired multiplier with $L=x$ gives a multiplier
+and a power. Put $B=x$ in a $G_k$ to get $H_k$ in the trace and
+the cubic group in the residual. Put $C=x$ in an $H_k$ to get only
+$k$ residual powers. Put $A=x$ in the special space to get only
+$T(x^2 C)$ in the residual. There is at most one such anchored
+ordinary cubic, so a common change of frame takes its square factor
+to $x$ while leaving the other families general.
+
+Two remaining general multipliers can instead give a paired trace.
+Use $A^2 L V,(A+t x)^2 M V$. At nonzero $t$ the difference of the
+two lifts with respective multipliers $M,L$, divided by $t x$,
+tends to $2ALM$. The residual contains $A^2 L,A^2 M$ in the limit
+as well. The three columns are the cofactors of $A^2 LM$, hence
+free together. The trace has charge $2m-1$ and the residual charge
+is three. All uses of such differences can be made at once by
+adjoining the rescaled combinations to the generating list before
+taking the limit.
+
+For clarity, keep $f$ of $a$ ordinary spaces general, $j$ of $b$
+multipliers general, and make $l$ pairs among those $j$. With
+$\epsilon=1$ for the special space and zero otherwise, the trace
+list is
+\[
+ (m, f, a-f+j-2l+z, l, \varnothing,g).
+\]
+The cubic list is
+\[
+ (n,a-f+\epsilon,b-j+\textstyle\sum h+z,g)
+\]
+along with $3f+j+l$ free columns. The code accepts a cut only if
+the trace charge minus $N(m,4)$ lies between zero and the parent
+charge minus $N(n,4)$, in either order. Thus attaining the minimum
+of charge and dimension on each side suffices. The assertions check
+these identities exactly. The cases with only multipliers can also
+use the power theorem by setting $C=A$ for $n\ge6$. Ordinary spaces
+and multipliers together can use \eqref{eq:insert} for a list entirely enlarged
+to ordinary spaces. In fact each multiplier is contained in a fresh
+ordinary space. The explicit finite matrix leaves are described below.
+
+\subsection{The first quartic cut}
+
+Start from $r$ ordinary spaces and put $B=x$ in $r-f$ of them.
+Among the remaining $f$ create some $G_k$ groups in the trace.
+In each group take $B_i=B+t c_i x$ for distinct constants $c_i$,
+retaining $C$ common. The trace loses $D_k$ dimensions compared
+to separate ordinary spaces. Subtracting the two lifts
+$A_i B_i C A_j$ and $A_j B_j C A_i$ and dividing by $tx$ gives
+$(c_i-c_j)A_iA_jC$ in the residual. Thus we have the cubic space
+\[
+ W_k=\langle A_i BC,A_i^2 B,A_i^2 C, A_iA_j C\ (i<j)\rangle
+\]
+of dimension $3k+D_k$. The sizes satisfy $k\le n-2$, so choosing
+$A_1,\ldots,A_k,B,C$ as different coordinates proves independence.
+The space is contained in the cubic group $\sum T(A_i^2 C)$.
+
+There is one further option among the $f$ spaces. Set $B=A+t x$.
+The trace is the special space. Subtract the $A^2 C V$ terms from
+$ABC V$ and divide by $t$ to get $xAC V$ before passing to the
+limit. The residual thus contains $AC V+\langle A^3\rangle$ of
+dimension $n+1$. This is contained in an ordinary cubic, at loss
+$n-2$. Set $\epsilon=1$ when this option is used.
+
+The trace therefore has $f-\sum g-\epsilon$ ordinary spaces,
+$r-f$ multipliers, groups $g$, and the optional special space.
+Its excess $\delta$ over $N(m,4)$ is required to lie between zero
+and $E=r(3n-2)-N(n,4)$. For the cubic residual first prove
+independence of $r-f+\epsilon$ ordinary cubics and the $W_k$.
+Use \eqref{eq:insert} in order of the groups, or enlarge the groups as above
+and use the cubic tests, or use a direct matrix. The enlargement
+of the optional space can now be undone at loss $n-2$. Add the
+$3(f-\sum g-\epsilon)$ remaining free cofactors last. The resulting
+charge before capping is
+\[
+ (2n-1)(r-f+\epsilon)+3(f-\epsilon)+\sum_{k\in g}D_k
+       -(n-2)\epsilon=N(n,3)+E-\delta .
+\]
+Thus the trace and residual bounds give the required rank.
+
+In \code{qroot} the integer split of the required loss as a sum of
+$D_k$'s is just a way to find parameters. In \code{qscan} the recursion
+decreases degree or dimension. Every used matrix leaf is collected
+by walking the successful choices. Dimensions $5$
+through $8$ are tested directly. From $9$ through $413$ both critical
+orders are covered by the search. From $414$ on use the propagation
+argument. Together with the low-dimensional arguments this proves
+Theorem~\ref{thm:quartic}.
+
+\section{Exact rank certificates}\label{sec:matrix}
+
+The preceding reductions end either in a dimension inequality or in
+a request for a lower bound on a concrete list of spaces. For the
+latter we use monomial coefficients in the ordinary symmetric algebra.
+A minor nonzero modulo a prime is a nonzero integer minor of the same
+polynomial generators lifted to integers. These lower bounds therefore
+hold in characteristic zero. Each fixed seed selects deterministic witness coordinates.
+The test is exact modular elimination, with no Monte Carlo inference.
+A smaller modular rank gives no upper bound in characteristic zero.
+
+\begin{itemize}
+\item \code{critical\_matrix} constructs the products omitting one labelled
+  factor, times each variable for the first cofactor in each tangent and each
+  noninitial variable for the remaining cofactors of that tangent. Every linear form has initial coefficient one.
+  The omitted column for each later cofactor can be recovered using $F$.
+  The nine quaternary formats tested directly are
+  $(d,s)=(4,3),(7,3),(7,6),(9,7),(9,8),(11,9),(14,13),(15,14),(16,15)$.
+  The program enumerates all fourteen partitions in these formats,
+  with prime $8191$.
+\item \code{line\_matrix} uses $L^{e-1-j}A^j V$, $0\le j<l$, in degree $e$,
+  taking the initial coefficients of $L,A$ to be one and zero.
+  For $j>0$ the initial variable can be omitted by multiplying the
+  preceding term by $A$. These tests use $7$ or $31$. In a projected
+  pure state with $s>e$, a collinear limit maps onto $J_e$ by
+  choosing $L$ outside all preceding kernels. At each differentiation
+  below length $s$ the full line space maps onto the next full line
+  space, by the monomial calculation. Only a filling count is taken
+  from this test when $s>e$. For $s\le e$ successful prefix ranks
+  give both critical counts.
+\item \code{quartic\_witness} uses all generators in the tables, or the ordinary
+  cubics and the explicitly displayed $W_k$. The field is of order
+  seven. The program checks $33$ distinct matrix requests including the
+  low dimensions, and only accepts the full requested rank.
+\end{itemize}
+
+All three routines encode monomials by addition of variable keys
+$(e+1)^i$ in degree $e$, which is injective by base expansion. They
+perform column elimination with a highest nonzero pivot, using packed
+integers. For $p=2^b-1$ use slots of width $2b+1$. The largest
+pre-reduction digit is at most $(p-1)+ (p-1)^2<p^2$. Thus no carry
+reaches another slot. Replacing a digit by the sum of its low $b$
+bits and the remaining bits preserves its residue. After one fold
+the digit is at most $2p-1$, and after two at most $p$. A final
+subtraction at $p$ normalizes it. The pivot assertions check that
+each eliminating operation removes the leading slot. The procedure
+is exact integer arithmetic throughout.
+
+\section{Refinements of the insertion bounds}\label{sec:refine}
+
+There are three additional ways to take advantage of a common family.
+
+\begin{enumerate}
+\item In a pure projected state of degree $e\ge s$, collinear limits
+   realize general $J_s$ spaces. The one-family insertion and spanning
+   bounds thus give the counts
+   $\lceil(N(n,e)-q(q-1)/2)/q\rceil$ and
+   $\lceil(N(n,e)+q(q-1)/2)/q\rceil$, respectively. Ignore a negative
+   first count. A successful line matrix can also replace the
+   allowance by zero for a projected quaternary format, including a
+   format requiring direct matrices for its ordinary proof.
+\item In the first image of a root with no horizontal motion, the $v$
+   enlarged spaces and even the $u$ transverse spaces can be tested
+   within one list of $J_s$ spaces in degree $d-1$. For $u$ use the
+   inclusion $J_{s-1}\subset J_s$ with the same flag. If $u+v\le m$,
+   move those general supports into $H$ by a common linear map.
+   The unrestricted support points can still avoid $H$ since a
+   general hyperplane through the specified points avoids each
+   remaining general point. If $s=d-1$ the support constraint costs
+   nothing for any number of lines. The enlarged space depends only
+   on its line and a general line meets $H$ in a point. In both
+   cases test independence of the entire enlarged list, then retain
+   the required subspaces. The second image test is separate. In
+   \code{extend} one can alternatively use just $a+v$ members of the one
+   family if $v\le m$ or $s=d-1$, then apply \eqref{eq:insert} to the $u$ members.
+   The original test is also retained. Different choices can yield
+   different chains of intermediate double point counts. The routine
+   \code{frontier} keeps several such counts, adjoining the pure power
+   starting point at every step. A consecutive sequence of successes
+   with $j=0$ reaching \eqref{eq:tail} certifies the interval from its \emph{first}
+   dimension, even if the next step used a different valid predecessor.
+\item For $e\ge3$, $\lfloor n/2\rfloor$ coordinate lines on disjoint
+   pairs of variables also give independence in \code{line\_budget}.
+   Give each a coordinate in $K$. Every monomial has at least $e-1$
+   variables counted with multiplicity from its own pair, impossible
+   for two disjoint pairs. At a trace root extra double points or
+   binary jets can be included separately in fresh collinear limits.
+   For independence by this argument the enlarged list must
+   itself consist of independent $J_s$ spaces. In \code{jet\_fit} this is
+   checked by the line-family insertion bound or by a line matrix.
+   General ordinary independence alone does not justify this
+   specialization. Pure ordinary filling always suffices. A double-point-only
+   extra list can also specialize onto the hyperplane at infinity
+   for \code{edgecap} if the line budget permits.
+\end{enumerate}
+
+\section{The completely decomposable endpoint}\label{sec:split}
+
+For $(1^d)$ every factor can serve as the cutting linear form.
+The difficulty is numerical. In a restriction to $m$ variables,
+moving one tangent onto the cut changes its trace dimension from
+$1+d(m-1)$ to $m$, a jump of $(m-1)(d-1)$. Near a critical order
+the available discrepancy may be zero. We arrange for selected
+groups of tangents to share trace columns and recover their
+differences in the residual. Groups transferring four and eleven
+dimensions allow a precise adjustment because $4$ and $11$ are coprime.
+
+We give the argument of our companion paper~\cite{PW} in full,
+including the estimates and finite tests. Write $S_t=1+d(t-1)$
+at the original degree $d$ and $S(t,i)=1+i(t-1)$ otherwise.
+All factors in a product are labelled and distinct unless a
+specialization is indicated. We may assume $n\ge5$ and $d\ge4$.
+
+\subsection{Restriction and the trace discrepancy}
+
+Use the cut modulo $x$, with $t$ variables and $m=t-1$ on the
+trace. Let $B(P)=PV$ for a product of degree $d-1$.
+An off-cut tangent gives a tangent on the trace and its $d$
+cofactors in the residual. $T(xP)$ gives $B(\bar P)$ and $T(P)$.
+An off-cut $B(P)$ gives a multiplier and the single residual column
+$P$. A multiplier $B(xJ)$ goes entirely into $B(J)$ in the residual.
+Each statement follows by lifting the displayed generators and
+dividing multiples of $x$ by $x$. Free columns are added after the
+nonfree residual test.
+
+A pair of multipliers $RLA V,R(L+c x)B V$ with $\deg R=d-3$
+gives the paired trace $Z=\overline{RL}\langle\bar A,\bar B\rangle
+(V/\langle x\rangle)$, of charge $2m-1$. The difference of the lifts
+of the common column divided by $cx$ gives $RAB$. The two single
+residual columns at the limit are $RLA,RLB$. This triple is free.
+Indeed for at most three independent quotient functionals the lower
+pivot diagram in the cofactor proof has degree at most two. Contract
+by $d-3$ copies of the chart origin, retaining the pivots with
+nonzero scalings. Thus contraction by a general product $R$ leaves
+independent quadratic functionals. Apply the free cofactor result
+to $LAB$. Two products sharing all but two factors are also free,
+by specializing them to share one more factor and applying the same
+result to a sublist. A later cut of a $Z$ at one of its final two
+letters gives one multiplier on each side.
+
+For $k$ private pairs $A_i,B_i$ write $P_i=A_iB_i$. A group $G_k$
+consists of tangents at $UP_i$ with a common product of degree $d-2$.
+A group $H_k$ consists of multipliers $B(UP_i)$ with common product
+of degree $d-3$. For $t\ge2k$ their charges are
+\[
+ kS_t-4\binom{k}{2},\qquad kt .
+\]
+Indeed the private replacements span $U$ times the products of $V$
+with $2k$ independent letters, giving $2kt-\binom{2k}{2}$.
+Modulo each common letter the replacements at that letter contribute
+$k(t-1)$ after cancellation. To see independence of linear multiples
+of the $P_i$, disjoint variable pairs work in $2k$ variables.
+In $2k-1$ variables take the first $k-1$ pairs as coordinate pairs.
+Their monomial ideal is the intersection of the ideals selecting
+one coordinate from each pair, by monomial membership. Neither last
+letter belongs to any of those primes. The last quadratic is thus a
+nonzero divisor modulo the ideal, and its linear coefficient in a
+relation must vanish. This proves the count, also for the multiplier
+group. For $H_2$ coprimality works even in two variables. Cutting
+$G_k$ at one common letter gives $H_k$ on the trace and the shorter
+$G_k$ in the residual. Cutting $H_k$ at a common letter leaves
+only the shorter $H_k$ in the residual. At degree three its multiplier
+members are ordinary. Keeping $H_2$ off the cut gives the same trace
+type and the free pair just proved.
+
+To create a first trace $G_k$, write $U=zH$ and replace $z$ in
+product $i$ by $z+c_i\tau x$ with distinct $c_i$.
+Besides all ordinary omissions in the limit, the residual contains
+$HM$ for each product $M$ of one letter from each of two different
+pairs. Subtract the lifts $U_iM,U_jM$ and divide by
+$(c_i-c_j)\tau x$. Denote this residual list by $W_k$.
+Modulo $z$ the surviving columns after cancellation are the squarefree
+quadratics in $2k$ letters. Even in $2k-1$ variables they are
+independent, since the kernel of substitution is generated by a
+linear form involving every letter. A multilinear polynomial of
+degree at least two cannot be its multiple since degrees in each
+letter add in a product. Reduction modulo each other common letter
+next separates the $P_i$, and cancellation of $U$ separates the
+private letters. This gives $kd+4\binom{k}{2}$ independent columns,
+with unrestricted parameters. This test still applies on projection
+if at least $2k$ variables remain. In its own degree $d-1$ the
+$W_k$ list is contained in the group of tangents at $HP_i$.
+Indeed replace private or common letters by $z$, retain $HP_i$,
+or use another private letter as multiplier. This proves the
+enlargement rule for an independent containing list.
+
+For a loss coprime to four use private cubics $abc,agh,bgf$ with
+common product $U$. Their tangent group has charge $3S_t-11$ and
+their multiplier group has charge $3t$ for $t\ge4$. In the core take
+$a,b,g$ as coordinates. The terms $abV,agV,bgV$ have rank $3t-2$.
+Modulo them, the terms containing just one of these three coordinates
+give three separate contributions of $2(t-2)-1$ each. For example
+for $a$ use $acV,ahV$ after suppressing $b,g$. The three cubics
+have independent linear multiples even in three variables. Reduction
+modulo $a,b,g$ forces the respective coefficients of $abc,agh,bgf$
+to be multiples of $g,b,a$, and $c,h,f$ are independent. This proves
+the charge after adding $3(t-1)$ for each common factor as above.
+
+Use the cubic group on the first trace only for $n\ge6,d\ge5$.
+On two different common letters take the displacement patterns
+$(0,1,2)$ and $(0,2,1)$ in the three products, using either for the
+rest. For products $1,2$ take differences as above at the monomials
+$abg,abh,acg,ach$, for $1,3$ at $abg,abf,bcg,bcf$, and for $2,3$
+at $agf,bgh,ghf$. Division by $\tau x$ yields each monomial times
+the corresponding linear combination of $U/u$ over common letters
+$u$, with coefficients the displacement differences. Reduction
+modulo each $u$ separates the distinct squarefree cubics including
+the cores by the same multilinearity argument in at least five
+variables. The repeated $abg$ has coefficient rows $(-1,-2),(-2,-1)$,
+which are independent. The other omissions after cancelling $U$
+are nine distinct squarefree quadratics. Thus the limiting residual
+has charge $3d+11$. The next two cuts at common factors act just as
+for the quadratic groups.
+
+\subsection{A repeated factor in the trace}
+
+A further adjustment puts $u+1$ letters of one summand
+in the plane $P=\langle A,x\rangle$ as $A+c_i x$, with product $J$,
+$1\le u\le d-2$. Write $F$ for the product of the other letters.
+The trace is $E_u=\bar A^u T(\bar A\bar F)$ of charge $S(m,d-u)$.
+The residual contains
+\[
+ F S^{u-1}P\,V+\langle (F/L)J:L\mid F\rangle
+\]
+since the omissions of $J$ span $S^uP$. Reduction at each $L$
+gives dimension $S(t,u)+d-u-1$. The list is contained in the
+tangent to $F$ times any $u$ of the letters of $J$. For $u=1,2$
+this tangent can be general after a change of frame, choosing $x$
+along the difference of two rescaled letters for $u=2$. For $u>2$
+specialize $F$ to distinct other directions in $P$. The reductions
+still work and the residual is contained in $Y_{d-1}=S^{d-2}P\,V$.
+
+Cut $E_u$ itself by taking $A$ as the new cutting direction. The
+trace is zero and the residual is $A^{u-1}T(AF)$, an ordinary
+tangent when $u=1$ and otherwise contained after the same specialization
+in $Y_{d-1}$, with its dimension retained. Cut $Y_d$ by taking the
+plane through the cutting direction. Its trace is a power multiplier
+$B^*$ and its residual is $Y_{d-1}$. A $B^*$ with base equal to
+the cutting direction gives only a lower power multiplier.
+Each list has at most one of these exceptional entries. The one
+constraint on a containing plane, factor or base can be achieved by
+a common change of frame because all other residual families have
+unrestricted invariant parameters. All enlargements are discounted
+by their actual dimension difference before inserting free columns.
+
+In a binary trace the multiplier, the paired multiplier, and a
+linked pair $H_2$ have dimensions $2,3,4$ respectively. For the last
+use coprime binary quadratics. Each of these can specialize to
+$L^{d-j+1} S^{j-1}\mathbb C^2$ at a separate point for the
+corresponding dimension $j$. Binary Hermite interpolation gives
+maximal rank. This proves the binary test in the recursion, including
+the two trace columns from every ternary tangent put on the cut.
+
+In a cubic list put the common letter of one $G_k$ on the cut.
+The trace receives $k$ multipliers. Its quadratic residual uses
+$2kn-\binom{2k}{2}$ dimensions. Other $G_j$ give their ordinary
+trace groups and $3j$ omissions each, independent modulo this
+residual by using disjoint sets of $2j+1$ coordinates outside the
+first $2k$. The program checks the coordinate budget. The alternative
+with no groups cuts a single $Y$ or $B^*$ as above, contributing
+$2n-1$ or $n$ to the residual. In either test the off-cut ordinary
+tangents and multipliers contribute free omissions after the
+nonfree test. The quadratic room and trace independence are checked
+separately.
+
+\subsection{An estimate for the unbounded ranges}
+
+For $4\le d<6000$ take the first $w\ge5$ coprime to $d$ such that
+$P_w=N(w,d)/w\ge50d^2(w+1)^2$. Polynomial growth gives existence.
+Treat $n\ge4w+2$ in this paragraph. For $d\ge6000$ treat all $n\ge5$
+and stop at dimension three instead of $w$. Write
+$P_i=N(i,d)/i$, $A_i=P_i/d$. At every cut $t\to m=t-1$ with $m\ge4$,
+\[
+ P_t/P_m=1+(d-1)/t,\qquad
+ P_m\ge10d^2t^2,\qquad P_m\ge50d^2t^2\text{ if }m\ge5 .
+\]
+For the inequalities use the starting point $w$ or the two corners
+at $d=6000$, $m=4,5$. The ratios of $P_m/(d^2(m+1)^2)$ on increasing
+$m,d$ are $(m+d)(m+1)/(m+2)^2$ and $(m+d)d^2/(d+1)^3$, both at
+least one for $m,d\ge4$.
+
+On the first cut let $E=rS_n-N(n,d)$, $L=(m-1)(d-1)$,
+$z=(N(m,d)-mr)/L$. Keep $a$ tangents off the cut, the rest on it.
+The trace charge before adjustments is $mr+La$. If $n\ge6,d\ge5$
+take $a=\lceil z+33/L\rceil$. The excess $\Delta$ is at least 33
+and less than $L+33$. Write $\Delta=4p+11q$ with $0\le q\le3$
+by reduction modulo four. Use $p$ quadratic pairs and $q$ cubic
+groups among the $a$, giving an exact trace. If $n=5$ or $d=4$ take
+$a=\lceil z\rceil$ and round the excess to a multiple of four
+downwards for $E>0$, upwards for $E<0$. Indeed $|E|>3$, since in
+these cases
+\[
+ 6144N(n,d)=(S_n+3)(S_n+7)(S_n+11)(S_n+15).
+\]
+If $|E|\le3$, then $S_n$ divides the nonzero integer $6144E+3465$ of absolute
+value at most 21897, impossible since $S_n>21897$ by $d\ge6000$ or $w(4)=19197$.
+Thus in every case the trace discrepancy $e_m$ is between zero and
+$E$ and $|e_m|\le3$.
+
+There are $\gamma=2p+3q\le(L+33)/2$ linked members. Substitution gives
+$z=(1-1/(dm+1))A_m-(m/L)(r-N(n,d)/S_n)$, so $a$ differs from
+$(1-1/(dm+1))A_m$ by at most three. The bound on $P_m$ gives
+$\gamma\le a\le A_m$ and $a\le r$, using
+$N(n,d)/S_n-mP_m/(dm+1)=dP_m/(dm+1)$.
+The room in the residual after counting the $r-a$ ordinary tangents
+and the groups of sizes $2d+4,3d+11$ is
+\[
+ d(a-\gamma)-E+e_m\ge
+ (1-1/(dm+1))P_m-3d-d(L+33)/2-dn-3\ge P_m/2.
+\]
+This exceeds $(dn)^2$, and individual sizes are at most $dn$.
+Apply \eqref{eq:insert} and then insert the free cofactors.
+
+Continue with $a_{n-1}=a$, $b_{n-1}=r-a$ counting all tangent
+and multiplier members, including linked ones. At the next cut
+put all the linked tangents on the cut, at the following cut all
+the linked multipliers. Their common products have the required
+letters. In the current dimension $t$ the relation is
+\[
+ S_t a_t+t b_t=N(t,d)+\Delta_t+e_t ,
+\]
+where the last two terms vanish below $n-1$ and $\Delta_{n-1}$ is
+the actual loss $4p+11q$. In each next dimension $m\ge4$ use
+$H_m=1$ in high degree, otherwise
+$H_m=\min(1,4(1-w/m)/3)$. Choose the largest integer $a_m\le H_m A_m$
+with $(d-1)a_m\equiv-N(m,d)\pmod m$, and solve the exact equality
+for $b_m$. The identity $dN(m,d)=mN(m+1,d-1)$ guarantees the
+congruence, since $\gcd(m,d-1)$ is coprime to $d$. Rounding costs
+less than $m$. At $w$ this gives $a_w=0$ by coprimality. Above
+$w$, $H_m\ge1/m$, so both counts are nonnegative. In dimension
+three use the same congruence with cap twelve, giving $10\le a_3\le12$.
+
+Cut $k=a_t-a_m$ tangent members and $j=b_t+k-b_m$ multiplier
+members. To verify feasibility put $h_i=a_i/A_i$. Then
+\[
+ b_t-j=P_m-a_t-\frac{(d-1)(m-1)}m a_m\ge A_m(d-1)/(mt).
+\]
+At the first group removal $h_t\ge1-2/(dt+1)$. Subsequently
+$(1+(d-1)/t)H_t-H_m\ge1/t$ by monotonicity if $H_t\ge1/3$,
+and by $H_t-H_m=(4/3-H_t)/m$ otherwise. Hence $k\ge A_m/t-t$.
+For $j$ substitution gives
+\[
+ j=(d-1)A_m\left(\frac dt-\frac mt(1+(d-1)/t)h_t+
+                   (1-1/m)h_m\right)+(\Delta_t+e_t)/t .
+\]
+Before rounding, replacing $h_t$ by $H_t$ and using
+$H_t-H_m\le(4/3-H_t)/m$ gives a lower bound for $t$ times the
+parenthesis of
+$d(1-H_t)+(1-1/m)H_t-(1-1/m^2)(4/3-H_t)\ge5/12$ by the two endpoints.
+Thus $j\ge(d-1)(5A_m/(12t)-m)-3/t$. For $m\ge4$ both lower bounds
+exceed $dt$, enough for the linked members. For $m=3$ the first
+inequality still holds and $k\ge A_4/2-12$,
+$j\ge(d-1)A_4/4-1-P_3$. Both exceed $4d$ by substitution at
+$d\ge6000$. At $n=5$ only quadratic pairs reach this endpoint and
+their count is at most $d$.
+
+The nonfree residual of this cut has $k$ tangent and $j$ multiplier
+members with the indicated groups. The final room before free columns
+is
+\[
+ da_m+b_t-j-e_t=P_m-a_t+(1+(d-1)/m)a_m-e_t
+ \ge(1-1/d-1/t)P_m-3\ge P_m/3 .
+\]
+For $m\ge5$ the individual spaces have size at most $3dt$ and
+\eqref{eq:insert} applies. At $m=3,4$ insert the tangents and tangent groups first.
+Their total cost is at most $(t-1)P_t$. Subtracting from the
+residual dimension leaves at least
+$(1-t(t-1)/(t+d-1))P_t>0.9P_t>(3dt)^2$ by $P_4\ge d^3/24$,
+$P_5\ge d^4/120$. For the multipliers use $P_m/3>(3t)(3dt)$,
+since $P_3\ge d^2/6$. This proves independence before free insertions.
+The pure multiplier endpoint at $w$ follows by specializing to powers
+and applying Alexander--Hirschowitz.
+
+For the ternary endpoint the following works already at $d\ge100$.
+There are at most twelve tangents and at most $d$ linked pairs of
+multipliers in an exact list. Make twelve cuts at successive degrees
+$i=d,\ldots,d-11$, putting all $a_3$ tangents on the cut and leaving
+$h=\lfloor(i+2)/2\rfloor-a_3$ multiplier members off. For even $i$
+pair two unlinked ones into $Z$ and set $z=1$, otherwise $z=0$.
+Use as many old whole pairs as possible up to
+$\lfloor(h-2z)/2\rfloor$. The binary trace charge is
+$2(a_3+h)-z=i+1$, and defer the $h+z$ free columns in the residual.
+Initially at least
+$(N(3,d)-12(2d+1))/3-2d\ge12(d/2+1)$ unlinked members are available.
+Since $d/2-17\le h\le d/2+1$, at least $d/4-10$ pairs can be removed
+per step unless fewer remain. Thus none remain at the end. The
+accumulated room is at least $12(d/2-17)>2S(3,d-12)$. Use the ternary
+theorem and \eqref{eq:insert} for the remaining multipliers, then restore the
+deferred columns working back up. This finishes the unbounded split
+argument.
+
+\subsection{The finite split induction}
+
+The procedure \code{verify\_split} checks both stages. For $4\le d<6000$ it loops over every
+$5\le n<4w+2$. The first pass constructs exact tangent and multiplier
+counts in increasing dimension, starting at a pure power or ternary
+test. The function \code{step} checks the counts $k,j$ just derived, the
+availability of all linked members, and \eqref{eq:insert} in the residual. The
+first two steps after a root are rechecked with the links present.
+The actual first trace discrepancy is tested between zero and $E$.
+This proves $192\,836$ of $193\,668$ formats.
+
+For the remaining formats, use induction on $n+d$. A list consists
+of counts of ordinary tangents, multipliers, paired multipliers,
+the group sizes for $G,H,W$, and at most one of $E_u,Y,B^*$.
+At a root try $f$ off-cut tangents, some grouped, with at most one
+multiple projection. A grouped trace member costs its ordinary charge
+less the indicated group loss. The multiple projection subtracts
+$u(m-1)$ from the trace. The residual is the on-cut tangent list
+plus the difference groups and the indicated enlargement, followed
+by the free cofactors of unlinked ordinary off-cut tangents. For a
+later cut apply the rules above member by member. Groups $W$ may
+pass to the trace with their full charge, or be enlarged to $G$ in
+an independent list. This enlargement removes all $W$ without
+creating new ones at the same degree and dimension. Every other
+recursive edge decreases degree or dimension.
+
+More precisely, with input charge $c$, trace charge $c_T$,
+enlarged residual charge $c_R$, discard $D$ and free charge $F$,
+the two tests made by \code{decode} are
+\[
+ c_T+c_R-D+F=c,\quad
+ \min(c_T,N(m,d))+\min(c_R-D+F,N(n,d-1))=\min(c,N(n,d)).
+\]
+The enlarged residual must itself be independent. The binary and
+cubic tests use the rules derived above. Additional terminal tests
+are insertion, specialization of multipliers to powers, and containment
+of each multiplier in a fresh tangent. Invocations of pure ordinary
+rank here occur strictly below the root and use the induction
+hypothesis. Root ranks are never used to establish themselves.
+The second test includes three formats also settled by the first,
+$(n,d)=(6,53),(6,55),(6,59)$. It checks $1\,628$
+critical orders and $73\,216$ distinct auxiliary states with $150$ matrix
+leaves. Of these 47 use the prime 8191, 102 use binary coefficients
+and binary elimination, and one uses the field with eight elements.
+Two perfect cases in this count have $N=4368$, $r=78$ and
+one-block charge 56. We apply the character decomposition \eqref{eq:characters}
+below to the actual product tangents, with $M=3$ and $w_i=i$
+modulo three. Take 26 representative products. In each case three
+characters of dimension 1456 occur. Indeed cyclically relabelling the
+variables shifts the character by $d$ modulo three, since $3$
+divides $n$ and does not divide $d$. Project the $26\cdot56$
+dimensions of the representatives to each character. At $(n,d)=(12,5)$,
+\code{binary} checks ranks 1456 at seeds $3,5,10$ for the three characters
+in order. At $(6,11)$, \code{octal\_ranks} uses seed 3 for each. The
+generators before projection are the products omitting one letter
+times all variables. By the nonempty-open intersection argument
+in \eqref{eq:characters} these tests prove both perfect cases.
+
+For the last field use $\mathbb F_2[v]/(v^3+v+1)$, a field since
+the cubic has no binary root. The leading-coefficient multiples of
+each pivot are checked before elimination. Lifting the coefficients
+to integer polynomials in $v$ gives a determinant nonzero modulo
+$(2,v^3+v+1)$, hence nonzero in $\mathbb Z[v]$. A complex specialization
+avoiding its roots suffices. These tests and the preceding inequalities
+prove the all-ones endpoint without a preprint theorem input.
+
+\section{One repeated factor of multiplicity two}\label{sec:square}
+
+For $d\ge5$ the partition of length $d-1$ is unique.
+The quartic construction extends to this partition with charge
+$q=Q_n=1+(d-1)(n-1)$ for the ordinary tangent.
+We apply these cuts to a subset of the remaining formats with a unit factor.
+The calculation uses only auxiliary cases that have a successful
+derivation. All inputs used at a given root have smaller $n+d$,
+apart from the rank test for that root itself.
+
+Use a square $A^2$ and a common product $U$ of distinct letters.
+The spaces in the function \code{sqcost} are as follows.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}lYcl@{}}
+\toprule
+Entry & Generators & Degree of $U$ & Charge\\
+\midrule
+$a$ & $T(A^2U)$ & $d-2$ & $q$\\
+$b$ & $A^2UV$ & $d-3$ & $n$\\
+$z$ & $A^2U\langle L,M\rangle V$ & $d-4$ & $2n-1$\\
+$g$ of size $k$ & $\sum_{i=1}^k T(A_i^2U)$ & $d-2$ & $kq-D_k$\\
+$h$ of size $k$ & $\sum_{i=1}^k A_i^2UV$ & $d-3$ & $kn$\\
+$\epsilon=1$ & $A^2T(AU)$ & $d-3$ & $1+(d-2)(n-1)$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The common product is shared only within each group. Here
+$D_k=\binom{k}{2}$ and $k<n$. To see the tangent group count take
+$U\sum A_i V$ first, of dimension $kn-D_k$, and reduce modulo each
+letter of $U$. Each contributes $k(n-1)$ further dimensions by the
+disjoint monomial argument for squares. This also proves the
+multiplier group count. All other individual counts are immediate
+from the syzygy calculation or the dimension of a plane times $V$.
+
+On the first cut make $r-f$ ordinary products divisible by $x$ via
+one simple factor. They give multiplier traces and ordinary tangents
+of degree $d-1$ in the residual. Group some off-cut entries by writing
+$U=B H$ and lifting $B$ to $B+c_i\tau x$. Subtract the two lifts
+of $U A_iA_j$ and divide by $(c_i-c_j)\tau x$. Along with the
+omissions we recover
+\[
+ U A_i,\qquad (U/L)A_i^2\ (L\mid U),\qquad H A_iA_j\ (i<j).
+\]
+Modulo $B$ these give the squares and pairwise products of $k$
+independent variables after cancellation. Then reduce at each other
+common letter and finally cancel $U$. This gives
+$(d-1)k+D_k$ independent columns. The list lies in the group at
+$A_i^2H$ in the lower degree by replacing a factor with $B$ or a
+private letter. Hence the two tests of \code{sqroot} use \eqref{eq:insert} for the
+displayed spaces or prove independence of the larger groups.
+
+One off-cut product may be $A^2(A+\tau x)U$, with $\deg U=d-3$.
+Its trace is the special entry. In the limit the residual contains
+\[
+ AU V+\langle A^3 U/L:L\mid U\rangle .
+\]
+For the first summand subtract the two lifts with factors
+$A(A+\tau x)$ and $A^2$ and divide by $\tau x$. The second list
+comes from individual omissions. Modulo the respective $L$ the last
+columns are independent of each other and of the first summand.
+The dimension $n+d-3$ is retained inside $T(A^2 U)$ at loss
+$(d-3)(n-2)$. On the next cut of the special entry take $A=x$.
+The trace vanishes and division gives $xT(xU)=T(x^2U)$, an ordinary
+lower tangent with one prescribed factor. The same single-direction
+change of frame used above removes that constraint.
+
+Thus the root trace list in the table's order is
+$(f-\sum g-\epsilon,r-f,0,g,\varnothing,\epsilon)$. Put
+$k_0=r-f+\epsilon$, $q'=1+(d-2)(n-1)$, and let $E,\delta$ be the
+parent and trace excesses. The residual cost including the free
+omissions after undoing the optional enlargement is
+\[
+ q'k_0+(d-1)(f-\epsilon)+\sum_{k\in g}D_k-(d-3)(n-2)\epsilon
+       =N(n,d-1)+E-\delta.
+\]
+The unlinked ordinary list at degree $d-1$ is used only when already
+proved, or when the one-family room test suffices.
+
+For a subsequent cut retain $f$ ordinary entries and $j$ multipliers
+off the cut and pair $2l$ of the $j$. The pairing calculation uses
+the free triple with common multiplier containing $A^2$. Its
+contraction proof is unchanged since the multiplier can still
+specialize to a pure power. Cut every $z$ at one private letter,
+and every group at a common letter. The trace data are
+\[
+ (f,a-f+j-2l+z,l,\varnothing,g,0).
+\]
+The nonfree residual data are
+$(a-f+\epsilon,b-j+z,0,g,h,0)$, with all $h$ entries converted
+to individual multipliers when $d=4$. The free cost is
+$(d-1)f+j+l$. Each cut tests the signed trace discrepancy, the
+residual capacity and the charge identity. Cubic leaves are restricted
+to $n\ge6$ and use the cubic proof given for quartics or a verified
+matrix. Further stopping rules are pure powers via the
+Alexander--Hirschowitz theorem, containment of a multiplier in a fresh
+ordinary tangent, and \eqref{eq:insert} for multipliers following a proved independent
+ordinary batch.
+
+The recursion for one square descends in $n+d$. When it uses the
+ordinary result for a smaller format, that format must have been
+settled already, or the one-family insertion bound must suffice at
+the requested count. The procedure \code{sqscan} omits a specified set
+of roots reserved for other tests. The search also avoids one
+auxiliary cubic list. Neither omission is a rank assertion. It
+collects the matrix leaves of its successful deductions, and
+\code{sqmatrix} forms the indicated products with all variable multiples
+over $\mathbb F_7$ or $\mathbb F_{31}$. There are 3,908 visited states
+and 62 distinct verified matrix leaves.
+
+\section{Cyclic actions with prescribed incidences}\label{sec:orbit}
+
+We give the rank certificate used in the remaining cases. It applies
+to any length $1\le s\le e$ and its conclusion concerns
+\[
+ J_s(L,A;e)=L^{e-s}S^{s-1}\langle L,A\rangle V
+ \quad\text{in }S^eV.
+\]
+Write $q=q_n(s)$. We want simultaneous independence of a list of
+such spaces. In some applications several supports $L$ must belong
+to a fixed hyperplane $H$, even when their number exceeds $n-1$.
+
+\subsection{Projection to character spaces}
+
+Choose an integer $M>0$ and weights $W=(w_0,\ldots,w_{n-1})$
+modulo $M$, with $w_0=0$. Let $gX_i=\zeta^{w_i}X_i$ for a primitive
+complex $M$th root of unity $\zeta$. Denote by $P_b$ the projection
+onto monomials $X^\alpha$ of degree $e$ for which
+$\sum_i w_i\alpha_i\equiv b\pmod M$. For any space $U\subset S^eV$
+we have
+\begin{equation}\label{eq:characters}
+ \sum_{j=0}^{M-1}g^j U=\bigoplus_{b=0}^{M-1}P_b U,
+ \qquad
+ P_b=\frac1M\sum_{j=0}^{M-1}\zeta^{-bj}g^j.
+\end{equation}
+Indeed the projections are linear combinations of the powers, and
+conversely $g^j=\sum_b\zeta^{bj}P_b$.
+
+Take $U$ to be the sum of $k$ representative spaces with these
+parameters, numbered from zero,
+\[
+ L_a=\sum_i l_{ai}X_i,\qquad
+ A_a=\sum_i l_{ai}y_{ai}X_i,\qquad
+ l_{a0}=1,\quad y_{a0}=0,\quad l_{0i}=1 .
+\]
+All $l_{ai}$ are nonzero, and each $A_a$ is nonzero. If each
+$P_b U$ has rank $kq$, then \eqref{eq:characters} gives $Mkq$ independent dimensions.
+Thus the $Mk$ spaces $J_s(g^j L_a,g^j A_a;e)$ form a direct sum.
+Any sublist may be retained. Each character may be tested at its
+own representative parameters. The nonvanishing minors are
+polynomial conditions on the same irreducible parameter space with
+$l_{0i}=1$, so finitely many successful tests hold simultaneously
+on a nonempty open set.
+
+\paragraph{Prescribing supports.} For $i>0$, the hyperplane of forms with
+equal coefficients at $X_i$ and $X_0$ contains precisely
+$\gcd(M,w_i)$ of the $M$ indexed supports $g^j L_0$. In fact
+$jw_i\equiv0\pmod M$ is the only condition. Consequently any
+$c\le\max_{i>0}\gcd(M,w_i)$ selected supports can be required to
+lie in one hyperplane, by choosing these $c$ members from the
+indicated indices and relabelling. A common change of basis sends
+the hyperplane to $H$. The only imposed condition here is incidence
+of those supports. Unrestricted supports may be perturbed off $H$,
+and directions at constrained supports made transverse to $H$,
+without destroying independence. This follows by openness on the
+product of the individual parameter spaces with the specified
+incidences. The perturbations need no longer be a cyclic orbit.
+
+The freedom to perturb matters in a derivative image. In the
+independence test we can use a general $J_s$ with support outside
+$H$ as the derivative of a collinear limit in degree $e+1$.
+At a prescribed support we use the space already obtained by
+the transverse specialization, enlarging $J_{s-1}$ to $J_s$ if
+needed. We never differentiate a full collection of unperturbed
+orbit representatives under an assumption that all its supports
+avoid $H$.
+
+\subsection{The matrices within a character}
+
+For one representative omit the index $a$. Take the $q$ columns
+\[
+ L^e,\qquad e\, l_i X_i [z^j](L+zA)^{e-1}
+ \quad(1\le i<n,\ 0\le j<s).
+\]
+The second columns are nonzero scalar multiples of
+$X_i L^{e-1-j}A^j$. The $X_0$ multiple at $j=0$ is obtained from
+$L^e$ and the other variable multiples. For $j>0$ use
+$L\cdot L^{e-1-j}A^j=A\cdot L^{e-j}A^{j-1}$, and $A$ has no
+$X_0$ term. Hence the columns span $J_s$. Divide each row by
+$\binom{e}{\alpha}$ and put $f=\prod_i l_i^{\alpha_i}$. Its
+entries are
+\begin{equation}\label{eq:entries}
+ f,\qquad
+ f\alpha_i [z^j]\frac{\prod_h(1+y_hz)^{\alpha_h}}{1+y_i z}.
+\end{equation}
+An entry with $\alpha_i=0$ is zero. Equation \eqref{eq:entries} follows by
+expanding the multinomial for the monomial with one $X_i$ removed.
+Equivalently the coefficients of the quotient are obtained by
+the recurrence $c_j=f\alpha_i B_j-y_i c_{j-1}$, starting at
+$c_{-1}=0$, with $B_j=[z^j]\prod_h(1+y_hz)^{\alpha_h}$.
+
+The data in \code{ORBITS} are $(M,k,W,t)$ indexed by $(n,e,s)$.
+The program enumerates the weakly increasing length-$e$ strings
+of variable indices, hence every exponent exactly once. It groups
+them by weight and tests \eqref{eq:entries} using one representative list for
+each seed from $1$ to $t$ as needed. Only a previously unsuccessful
+character is retried. The function \code{jet\_rows} specifies the coefficients
+and \code{rank31} performs elimination by the packed-integer rule.
+All these degrees are less than 31. Equivalently, one can regard
+\eqref{eq:entries} directly as a matrix of integer polynomials and lift the
+successful minors. There is no need for a primitive $M$th root in
+the finite field. All uses of \eqref{eq:characters} are over $\mathbb C$.
+
+There are 90 cyclic jet certificates with 9,180 character spaces.
+The blocks have at most 295 rows and 294 columns. Two certificates
+apply directly at the original degree with $M=17$ and
+$W=(0,1,\ldots,n-1)$.
+
+\begin{itemize}
+\item At $(n,d,s)=(5,15,14)$, take $k=4$. Each of the 17 characters
+  has 228 rows, exactly $4\cdot57$. This proves the perfect order
+  $68$.
+\item At $(7,9,8)$, take $k=6$. Ten characters have 294 rows and seven
+  have 295. Each attains $6\cdot49=294$. This proves independence
+  at order 102. Order 103 uses the cut below.
+\end{itemize}
+
+These numerical assertions concern collinear limits. Each original
+partition of length $s$ has the same limits, so all these lower
+bounds transfer by minors.
+
+\section{Simultaneous specializations and cyclic tests}\label{sec:combine}
+
+\subsection{Several simultaneous motions}
+
+A state $(n,d,s,r,b,j)$ asks for rank
+\[
+ X=\min\{N(n,d),rq_n(s)+nb+sj\}
+\]
+from $r$ ordinary tangents, $b$ general spaces $L^{d-1}V$ and $j$
+general jets $\langle L^{d-i}B^i:0\le i<s\rangle$. Parameters of
+different entries are independent. Here $d>s\ge3$. Put
+\[
+ \begin{gathered}
+ m=n-1,\qquad p=q_m(s),\qquad q=q_n(s),\\
+ M=N(m,d),\qquad R=N(n,d-1),\qquad E=rq+nb+sj-M-R .
+ \end{gathered}
+\]
+In this section $M$ denotes the trace dimension. A cyclic order will
+be called $m_0$.
+
+Use the five choices of \eqref{eq:cut}, writing
+$r=f+u+v+h+a$. All $b$ double points have their supports in $H$,
+and all $j$ given jets have their whole planes there. We allow
+\emph{several} horizontal motions. The calculation preceding \eqref{eq:cut}
+works simultaneously because each preserved horizontal jet agrees
+with its constant term modulo $t^{2s}$, and the moving transverse
+powers do so modulo $t^{s+1}$. To form a basis for cancellation
+choose independent columns from the combined trace and add the
+padding once. The corrections divided by $t^s$ are then unaffected
+by any other motion. Each horizontal entry has its own independently chosen
+plane in $H$. For the test using the pencil of subsequent
+hyperplanes we retain the restriction $h\le1$.
+
+Set
+\[
+ T=fp+m(b+u)+s(j+h)+v,\qquad
+ A=q(a+v+h)+(q-m)u,\qquad F=sf+b .
+\]
+\begin{proposition}\label{prop:finalcut}
+The state has rank $X$ under the following four conditions.
+
+\begin{enumerate}
+\item The integers are nonnegative and
+   $\min(0,E)\le T-M\le\max(0,E)$.
+\item The state $(m,d,s,f,b+u,j+h)$ has maximal rank. Then $v$
+   further general powers give trace rank $\min(T,M)$.
+\item The $a$ unrestricted blocks alone span $S^{d-2}V$ after
+   two differentiations. The test uses the upper count from
+   \code{purecaps} with the two equal covectors.
+\item The first images, before adding the $F$ free columns and with
+   the moving blocks enlarged as in \eqref{eq:cut}, are independent with
+   total charge $A$. In this test enlarge the $v$ moving transverse
+   hyperplanes and the $h$ horizontal spaces to full $J_s$ spaces
+   in $V$. Their supports must satisfy the indicated incidences.
+\end{enumerate}
+
+\end{proposition}
+\begin{proof}
+Step 4 gives at least $A-v-sh$ dimensions after undoing these
+enlargements. By step 3 the second term in the minimum of \eqref{eq:free} is
+$N(m,d-1)+N(n,d-2)=R$. The $sf$ cofactors and $b$ simple powers in the first image
+can therefore be inserted up to capacity. We obtain
+\begin{equation}\label{eq:account}
+ \min(T,M)+\min(R,A-v-sh+F)=X,\qquad
+ T+A-v-sh+F=rq+nb+sj.
+\end{equation}
+The equality with $X$ uses step 1. Step 2 concerns general parameters
+in $H$ and the other tests are lower bounds on the same irreducible
+parameter space. In particular the first-image specialization and the
+second-image spanning test do not have to use identical witnesses.
+\end{proof}
+
+\subsection{Independence in the first image}
+
+Write $c=u+v$, and let $t_1=r-f$. We can use an independent
+list of $t_1$ general $J_s$ spaces in degree $d-1$ directly if
+\begin{equation}\label{eq:mobile}
+ c+2h\le m\quad\text{or}\quad (s=d-1\ \text{and}\ 2h\le m).
+\end{equation}
+In the first case choose a hyperplane containing the $c$ designated
+supports and the $h$ designated planes. For general data their span
+has dimension $c+2h$, and a general such hyperplane avoids the other
+supports and is transverse to the $c$ directions. In the second case
+$J_s$ depends only on its plane. Choose a hyperplane containing the
+$h$ designated planes, and use its intersections with the next $c$
+planes as the supports. On the other planes take supports off this
+hyperplane. Finally send the chosen hyperplane to $H$. When using
+this argument $J_{s-1}$ at a transverse support is a subspace of
+the corresponding $J_s$, so one may keep only the required columns.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+Rule & Sufficient test for independence in the first image\\
+\midrule
+\code{pure} & $u=v=h=0$ and the projected independence count is at least $a$.\\
+\code{pencil} & $h\le1$ and the count from \code{jetcaps} for $v+h$ lengths $s$ and $u$ lengths $s-1$ is at least $a$.\\
+\code{margin} & \eqref{eq:mobile} holds and $R-(t_1-1)q>\binom q2$. Apply Corollary~\ref{cor:room} to $J_s$.\\
+\code{insert} & $h=0$ and $R-(t_1-1)q>q(q-1)$. Use the stabilizer of $H$.\\
+\code{orbit} & A cyclic certificate in degree $d-1$ has $m_0 k\ge t_1$. Apply \eqref{eq:mobile} or the support calculation after \eqref{eq:characters}.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+For \code{insert} first use the one-family test to prove independence
+of the $a$ unrestricted first images by collinear specialization.
+For general parameters their derivative fills by step 3. The
+family of unrestricted first images is invariant under the
+stabilizer of $H$, since the covector is preserved up to a scalar.
+Insert the $c$ general $J_s$ spaces supported on $H$ one at a time
+by \eqref{eq:insert}. The last room is the smallest. Drop the excess columns
+from the $u$ entries afterwards. For \code{orbit} when \eqref{eq:mobile} fails the
+program requires $h=0$ and an index $i>0$ with
+$\gcd(m_0,w_i)\ge c$. This is precisely the incidence calculation
+after \eqref{eq:characters}.
+
+\subsection{Terminal rules and the induction}
+
+A terminal quaternary state uses the four-variable theorem or
+\code{four\_target} with its actual extra entries. An ordinary state
+can use a format already established. For a state of double points
+alone use Alexander--Hirschowitz in degree at least five. The
+\code{caps} test uses projected bounds with no preceding derivatives.
+A filling count for the ordinary entries suffices even in the
+presence of extra entries. An independence count for ordinary
+entries alone is used directly only in their absence. For an
+enlargement involving extra entries we require independence of
+$r+b+j$ full $J_s$ spaces by insertion or a line matrix. Indeed a
+general double point or a length-$s$ jet is contained in such a
+space with the same data. The two direct cyclic cases above are
+also terminal.
+
+There is one further small state $(6,6,5,17,3,0)$. Take 17 spaces
+$J_5$ and three $J_1$ in degree six. Formula \eqref{eq:entries}, with the indicated
+individual lengths and no character partition, gives 460 independent
+columns in 462 rows over $\mathbb F_{31}$. This is checked by
+\code{check\_small}.
+
+Each nonterminal state has exactly one new trace state in one fewer
+variable. Its two projected bounds are independent of ordinary
+results in the current format. In particular a proof for a lower
+degree without derivatives cannot replace the projected test.
+The procedure \code{check\_cuts} starts a format with both critical
+orders still to be checked and removes it from the list of possible
+dependencies only after they pass. A call to the ordinary theorem
+at a terminal state must refer to a format outside the outstanding
+list. Earlier proof stages depend only on their own data. Thus
+there is no circular invocation of an ordinary rank.
+
+\subsection{Examples of the simultaneous specialization}\label{sec:examples}
+
+\paragraph{Three squares.} Returning to \sect{sec:example}, for $n=10$, $\lambda=(2,2,2)$, the two orders
+are 178 and 179. Here $p=25$, $q=28$, $M=3003$ and $R=2002$.
+At the floor put $f=120$ blocks in $H$ and take $a=58$ general
+ones. The trace gives $3000$. The projected independence
+count in degree five is $69\ge58$, so the first image before free
+insertions gives $58\cdot28=1624$, and the 360 cofactor columns take this to
+1,984. The second image fills already at the certified count 30.
+This proves rank 4,984. At the ceiling take $f=120$, $v=3$ and
+$a=56$. The three moving transverse blocks fill the trace gap.
+The first-image certificate has cyclic order $59$, one representative
+and weights $(0,1,17,55,14,2,22,52,46,13)$. Its 59 independent
+spaces have charge 1,652. Undoing the three enlargements and adding the
+cofactors gives $1652-3+360=2009\ge2002$. Thus the first image
+fills, and the total rank is $3003+2002=5005$. No factor has been divided
+out as if it had multiplicity one.
+
+\paragraph{Two horizontal motions.} At $(n,d,s)=(5,18,14)$ and $r=128$,
+take $f=30$, $h=2$ and $a=96$. The trace has 30 ordinary blocks
+and two jets in four variables. Its charge is
+$30\cdot43+2\cdot14=1318$ in dimension 1330. The second image
+fills at 90 unrestricted blocks. For the first image in degree 17
+use the orbit of order 99 with weights $(0,1,92,79,55)$ and
+retain 98 spaces. By \eqref{eq:mobile} two of their planes can be put in $H$.
+Each horizontal motion preserves fourteen trace columns, so its
+first image costs fourteen fewer dimensions than the enlarged space.
+After inserting the cofactors, the first image has rank at least
+$98\cdot57-28+30\cdot14=5978$ in dimension 5985. Together the
+two ranks give $1318+5978=7296=128\cdot57$.
+
+\paragraph{More supports than the hyperplane dimension.} For $(n,d,s)=(6,24,19)$
+one has $N=118755$, $q=96$, $p=77$ and $M=20475$. At order 1237
+use $f=265$, $u=14$, $a=958$ and $v=h=0$. The trace charge is
+$265\cdot77+14\cdot5=20475$. Its trace state uses
+$(f,u,v,h)=(49,0,8,1)$ in five variables, followed by the
+quaternary test with 49 ordinary blocks, 14 double points and one
+jet. The second-image filling count at the original cut is 842.
+In degree 23 use one orbit of order 972 with weights
+$(0,1,792,43,680,349)$. Since $\gcd(972,792)=36$, fourteen of the
+supports can be put in the prescribed hyperplane. Each character
+has between 97 and 107 rows and 96 independent columns. The
+first-image charge after reducing the fourteen lengths is
+$972\cdot96-14\cdot5=93242$. Adding $265\cdot19=5035$ gives 98,277,
+three short of capacity, exactly the required deficit. At order
+1238 the ordinary filling count in degree 24 suffices.
+
+\paragraph{The largest ambient space in the final group.} For $(11,14,12)$
+the ambient vector dimension is 1,961,256. Use $f=7497$ at both
+orders, with $a=8711$. The trace has dimension 817,190 and the
+ordinary entries there charge 817,173. At order 16208 the first
+image is independent by the projected count 9452. At order 16209
+take $v=17$ and use \code{insert}, whose last room is
+$1144066-8711\cdot121=90035>120\cdot121$. The second projection
+fills at the upper count 5405. The trace calculation eventually
+uses a cyclic specialization in eight variables with order 841
+and ten constrained supports. The full ambient matrix is never
+formed.
+
+\section{Completion of the classification}\label{sec:coverage}
+
+A format is a triple $(n,d,s)$. Here $n\ge5$, $d\ge5$ and $3\le s<d$.
+Each proof with the common limits of \sect{sec:derivative} applies to every
+partition of $d$ into $s$ parts. We count a critical order only once
+when the floor and ceiling agree.
+
+For each $5\le d\le500$ and $3\le s<d$, the procedure \code{core}
+first tests \eqref{eq:tail} for the step to five variables. Otherwise
+it constructs a proved interval by \code{first\_tail} and examines the
+smaller dimensions starting at five. Propagation requires success in
+the preceding dimension. The independent tests of \sect{sec:counts}
+can start again after a failure. Direct line calculations in this
+stage have at most $400$ ambient rows. The comparison with each list
+of inputs to the next stage is equality of finite sets.
+
+These tests leave $285$ formats. The recursion of \sect{sec:square}
+settles $100$. Direct calculations on lines settle both critical
+orders for the five triples
+\[
+ (5,8,6),\quad (5,8,7),\quad (8,5,3),\quad (5,10,9),\quad (5,11,8).
+\]
+The last induction therefore treats $180$ formats, with $328$ distinct
+critical orders and $581$ states including auxiliary traces. Of these
+formats, $22$ smaller ones are included to avoid additional direct
+matrix calculations. Table~\ref{tab:finite} isolates the other $158$.
+Exactly $29$ of these have integral $N/q$, so that
+$29+2\cdot129=287$ critical orders suffice.
+
+\begin{table}[ht]
+\centering
+\caption{The final group of mixed formats and the sizes of the rank
+certificates. The second column counts each triple once. The third
+counts it once for each partition of the given length.}\label{tab:finite}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+& By format & By partition\\
+\midrule
+Formats $(n,d,s)$ or pairs $(n,\lambda)$ & $158$ & $458$\\
+Orders in the insertion intervals & $9\,574$ & $26\,549$\\
+Critical orders & $287$ & $817$\\
+Unresolved formats or pairs & $0$ & $0$\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Matrix bounds for the verification}}\\
+\multicolumn{2}{@{}l}{Cyclic jet certificates} & $90$\\
+\multicolumn{2}{@{}l}{Character spaces in those certificates} & $9\,180$\\
+\multicolumn{2}{@{}l}{Largest jet block, rows by columns} & $295\times294$\\
+\multicolumn{2}{@{}l}{Largest number of rows in any elimination} & $2\,925$\\
+\midrule
+\multicolumn{3}{@{}l}{\code{REMAINING\_OPEN\_FORMATS = 0}}\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+To recover the second row put $N=N(n,d)$, $q=q_n(s)$ and
+$D=\binom q2$. The one-family test alone leaves the interval
+\[
+ \max\{2,1+\lceil(N-D)/q\rceil\}
+ \ \le r <\ \lceil(N+D)/q\rceil .
+\]
+Indeed, independence at $r$ is certified if $N-(r-1)q>D$,
+whereas spanning is certified if $rq\ge N+D$. The program checks
+both endpoints and membership of the critical orders. The interval
+contains between $24$ and $125$ integers in these formats. Only its
+two central tests are needed for the proof.
+
+The $287$ tests divide as follows. There are $109$ unrestricted
+first-image tests, $68$ cyclic first-image tests, $49$ applications
+of the one-family bound, $21$ stabilizer insertions and $9$ pencil
+tests. A further $29$ orders follow directly from the projected bounds
+and $2$ from cyclic certificates at the original degree.
+The count of cyclic certificates includes those for auxiliary states.
+Different states can use a common certificate.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:main}]
+The differential calculation and \sect{sec:classical} settle $n\le2$,
+$d\le3$ and $s\le2$, including every defect in Table~\ref{tab:exception}.
+Theorem~\ref{thm:plane} treats $n=3$. For $s=d$ the induction of
+\sect{sec:split} starts from these cases and the published result
+in four variables. Its ordinary subproblems have strictly smaller $n+d$.
+This proves the split endpoint in every dimension.
+
+It remains to treat $3\le s<d$. Theorem~\ref{thm:four} gives the
+initial dimension four and Theorem~\ref{thm:quartic} gives degree
+four. For $d\ge500$, \eqref{eq:tail} applies starting with the
+step from four to five variables and persists thereafter.
+For each lower degree the same conclusion holds above the
+starting dimension certified in \sect{sec:propagation}. Below
+that dimension the preceding enumeration and the induction of
+\sect{sec:combine} exhaust both critical orders. In each use of a
+common limit, nonvanishing of the minor transfers to the original
+partition. Lemma~\ref{lem:critical} now gives all positive orders.
+Subtracting one from the affine dimensions gives the asserted table.
+\end{proof}
+
+\paragraph{Scope of verification.}
+The program \code{verify.py} reconstructs the finite witnesses,
+checks the integer comparisons and verifies that each step uses
+only previously established ranks. Table~\ref{tab:finite} records
+the resulting counts. The specialization arguments and the bounds
+on unbounded ranges are proved in the text. The program also tests
+selected boundary values of those bounds. No rank upper bound is
+inferred from a failed computation.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Abo}
+H.~Abo, \emph{Varieties of completely decomposable forms and their secants},
+J. Algebra \textbf{403} (2014), 135--153.
+\doi{10.1016/j.jalgebra.2013.12.027}.
+
+\bibitem{AV}
+H.~Abo and N.~Vannieuwenhoven, \emph{Most secant varieties of tangential
+varieties to Veronese varieties are nondefective}, Trans. Amer. Math.
+Soc. \textbf{370} (2018), no.~1, 393--420. \doi{10.1090/tran/6955}.
+\arxiv{1510.02029}.
+
+\bibitem{AH}
+J.~Alexander and A.~Hirschowitz, \emph{Polynomial interpolation in
+several variables}, J. Algebraic Geom. \textbf{4} (1995), no.~2,
+201--222. \doi{10.1090/jag/1311347}.
+
+\bibitem{AB}
+E.~Arrondo and A.~Bernardi, \emph{On the variety parameterizing
+completely decomposable polynomials}, J. Pure Appl. Algebra
+\textbf{215} (2011), no.~3, 201--220. \doi{10.1016/j.jpaa.2010.04.008}.
+
+\bibitem{BCCGO}
+A.~Bernardi, E.~Carlini, M.~V.~Catalisano, A.~Gimigliano and A.~Oneto,
+\emph{The Hitchhiker Guide to: Secant Varieties and Tensor Decomposition},
+Mathematics \textbf{6} (2018), no.~12, article 314. \doi{10.3390/math6120314}.
+
+\bibitem{BC}
+A.~Taveira Blomenhofer and A.~Casarotti, \emph{Nondefectivity of
+invariant secant varieties}, \arxiv{2312.12335v2} (2024).
+
+\bibitem{BCJ}
+A.~Taveira Blomenhofer and A.~Casarotti, \emph{On defectivity of joins,
+reducible secants and Fr\"oberg's conjecture}, \arxiv{2509.10443} (2025).
+
+\bibitem{BO}
+M.~C.~Brambilla and G.~Ottaviani, \emph{On the Alexander--Hirschowitz
+theorem}, J. Pure Appl. Algebra \textbf{212} (2008), no.~5, 1229--1251.
+\doi{10.1016/j.jpaa.2007.09.014}.
+
+\bibitem{CP}
+A.~Casarotti and E.~Postinghel, \emph{Waring identifiability for powers
+of forms via degenerations}, Proc. Lond. Math. Soc. (3) \textbf{128}
+(2024), no.~1, e12579. \doi{10.1112/plms.12579}.
+
+\bibitem{CCGO}
+M.~V.~Catalisano, L.~Chiantini, A.~V.~Geramita and A.~Oneto,
+\emph{Waring-like decompositions of polynomials, 1}, Linear Algebra Appl.
+\textbf{533} (2017), 311--325. \doi{10.1016/j.laa.2017.07.021}.
+
+\bibitem{CGG}
+M.~V.~Catalisano, A.~V.~Geramita and A.~Gimigliano,
+\emph{On the secant varieties to the tangential varieties of a Veronesean},
+Proc. Amer. Math. Soc. \textbf{130} (2002), no.~4, 975--985.
+\doi{10.1090/S0002-9939-01-06251-7}.
+
+\bibitem{Le}
+L.~V.~H.~Le, \emph{A counterexample to the secant-transfer propositions
+of Casarotti and Postinghel}, December 2026.
+\href{https://hexagonmath.org/2612.05112v1}{Hexagon 2612.05112v1}.
+
+\bibitem{PW}
+Q.~Peng and P.~Wu, \emph{Secants of Chow varieties of split forms and
+the quadratic exception}, preprint, December 2026.
+\doi{10.5281/zenodo.25801263}.
+
+\bibitem{Shin}
+Y.~S.~Shin, \emph{Secants to the variety of completely reducible forms
+and the Hilbert function of the union of star-configurations},
+J. Algebra Appl. \textbf{11} (2012), no.~6, 1250109.
+\doi{10.1142/S0219498812501095}.
+
+\bibitem{Ter}
+A.~Terracini, \emph{Sulle $V_k$ per cui la varietà degli $S_h$ $(h+1)$
+seganti ha dimensione minore dell'ordinario}, Rend. Circ. Mat. Palermo
+\textbf{31} (1911), no.~1, 392--396. \doi{10.1007/BF03018812}.
+
+\bibitem{TorTh}
+D.~A.~Torrance, \emph{Nondefective secant varieties of varieties of
+completely decomposable forms}, Ph.D. thesis, University of Idaho, 2013.
+\arxiv{1306.1293}.
+
+\bibitem{Tor}
+D.~A.~Torrance, \emph{Generic forms of low Chow rank}, J. Algebra Appl.
+\textbf{16} (2017), no.~3, 1750047. \doi{10.1142/S0219498817500475}.
+\arxiv{1508.05546}.
+
+\bibitem{TV}
+D.~A.~Torrance and N.~Vannieuwenhoven, \emph{All secant varieties of
+the Chow variety are nondefective for cubics and quaternary forms},
+Trans. Amer. Math. Soc. \textbf{374} (2021), no.~7, 4815--4838.
+\doi{10.1090/tran/8340}.
+\end{thebibliography}
+\end{document}
