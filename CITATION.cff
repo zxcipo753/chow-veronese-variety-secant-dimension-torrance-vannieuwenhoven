@@ -10,7 +10,7 @@ authors:
   - family-names: "Wu"
     given-names: "Peiwei"
     orcid: "https://orcid.org/0009-0008-3096-1669"
-version: "1.0.1"
+version: "1.0.2"
 date-released: "2026-12-30"
 repository-code: "https://github.com/zxcipo753/chow-veronese-variety-secant-dimension-torrance-vannieuwenhoven"
 license: CC-BY-4.0

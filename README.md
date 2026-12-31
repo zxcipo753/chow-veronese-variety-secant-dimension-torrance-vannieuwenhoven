@@ -3,7 +3,7 @@
 Qian Peng and Peiwei Wu · December 30, 2026  
 Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
-Version 1.0.1 · [Zenodo record for all versions](https://doi.org/10.5281/zenodo.25808505)
+Version 1.0.2 · [Zenodo record for all versions](https://doi.org/10.5281/zenodo.25808505)
 
 [LaTeX source](main.tex) · [Exact verifier](verify.py) · [Releases](https://github.com/zxcipo753/chow-veronese-variety-secant-dimension-torrance-vannieuwenhoven/releases)
 
@@ -87,3 +87,7 @@ tectonic -X compile main.tex --outdir build
 - The proof gives the dimension of joins with different partitions of a common length. The classification and defect table of Theorem 1.1 are unchanged.
 
 The paper and verification code are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+## Version note
+
+Version `1.0.2` (preserving the original first-release date December 30, 2026) unifies the common-factor specialization and residual-subspace arguments and polishes the exposition while leaving every formal theorem statement and `verify.py` unchanged.
