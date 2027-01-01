@@ -10,8 +10,9 @@ authors:
   - family-names: "Wu"
     given-names: "Peiwei"
     orcid: "https://orcid.org/0009-0008-3096-1669"
-version: "1.0.2"
+version: "1.0.3"
 date-released: "2026-12-30"
+doi: "10.5281/zenodo.25808505"
 repository-code: "https://github.com/zxcipo753/chow-veronese-variety-secant-dimension-torrance-vannieuwenhoven"
 license: CC-BY-4.0
 keywords:
@@ -32,5 +33,6 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0008-3096-1669"
   date-released: "2026-12-30"
   year: 2026
-  version: "1.0.1"
+  version: "1.0.3"
+  doi: "10.5281/zenodo.25808505"
   url: "https://github.com/zxcipo753/chow-veronese-variety-secant-dimension-torrance-vannieuwenhoven"

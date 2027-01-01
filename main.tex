@@ -3156,8 +3156,57 @@ it checks the required common line certificates. Uniformity over
 lists of partitions follows from the proof, without enumerating such
 lists. No rank upper bound is inferred from a failed computation.
 
+\section*{Formalization}
+A companion Lean~4 archive in namespace~\code{CV}, distributed with
+this release as
+\code{chow-\allowbreak veronese-\allowbreak variety-\allowbreak secant-\allowbreak dimension-\allowbreak torrance-\allowbreak vannieuwenhoven-\allowbreak lean4-\allowbreak v103.\allowbreak tar.\allowbreak gz},
+is built under Lean~4.35.0 and Mathlib revision~\code{56a00585}. The
+library comprises 255 proof modules, 2,127 named declarations, 1,292
+named theorems, and 121 kernel-checked evaluation minors, with 33,065
+declarations checked via \code{lean4export}~3.1.0, \code{nanoda}, and
+Lean kernel replay.
+
+Within the numbered results of this paper, the archive proves eight of
+the thirteen statements---Lemma~\ref{lem:critical},
+Theorem~\ref{thm:plane}, Lemma~\ref{lem:rays},
+Corollary~\ref{cor:ternary}, Lemma~\ref{lem:cofactor},
+Lemma~\ref{lem:insert}, Corollary~\ref{cor:room}, and
+Proposition~\ref{prop:finalcut}---together with two of the three
+unnumbered lemmas (interpolation for prescribed types and combining the
+two images). The remaining five numbered results
+(Theorem~\ref{thm:main}, Proposition~\ref{prop:two},
+Theorem~\ref{thm:four}, Theorem~\ref{thm:quartic}, and
+Corollary~\ref{cor:joins}) and the unnumbered lemma \emph{Tangents
+with a common product} remain open in full generality. Across
+restricted ranges, the archive proves all nonsplit lengths $s<d$ for
+$d\ge 5$ and $n\ge 44$, all joins of at least two distinct types for
+$n\ge 98$, and multiple quartic, cubic, and four-variable critical
+regimes; the main remaining obligations are 166 critical two-part
+quartic pairs ($s=2$, $14\le n\le 97$), 329 critical mixed quartic
+pairs of type $(2,1,1)$ ($14\le n\le 179$), critical cubic powers for
+$n\ge 12$, the four-variable degree-eleven case $(n,d,s,r)=(4,11,4,28)$
+and its mixed join, and split forms outside the verified low-dimensional
+formats. In the formalization, \code{affineDim} and \code{projDim} are
+defined via transcendence degree of the coordinate and ratio algebras,
+and the parameter spaces of Lemma~\ref{lem:insert} and
+Corollary~\ref{cor:room} use the rank-open family interface of
+\code{CV/Families.lean}; see \code{SCOPE.md} inside the archive for
+the full inventory.
+
+Running \code{verify.py} requires assertions enabled
+(\code{OMP\_NUM\_THREADS=1} \code{python3 -I -B -W error verify.py}).
+Because the Lean~4 archive unpacks directly into its target directory,
+extract it into a dedicated subdirectory before checking its checksums
+and running its offline audit scripts:
+\begin{quote}\scriptsize\ttfamily
+mkdir -p lean4 \&\& tar -xzf \textbackslash\\
+\ \ chow-veronese-variety-secant-dimension-torrance-vannieuwenhoven-lean4-v103.tar.gz \textbackslash\\
+\ \ -C lean4 \&\& (cd lean4 \&\& sha256sum -c SHA256SUMS \&\& \textbackslash\\
+\ \ for s in *.py; do python3 -W error -IB "\$s" \&\& python3 -W error -IBO "\$s"; done)
+\end{quote}
+
 \section*{Author contributions and use of AI}
-Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
 
 \begin{thebibliography}{99}
 \raggedright

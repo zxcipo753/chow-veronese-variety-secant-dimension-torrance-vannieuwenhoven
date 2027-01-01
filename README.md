@@ -3,7 +3,7 @@
 Qian Peng and Peiwei Wu · December 30, 2026  
 Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
-Version 1.0.2 · [Zenodo record for all versions](https://doi.org/10.5281/zenodo.25808505)
+Version 1.0.3 · [Zenodo record for all versions](https://doi.org/10.5281/zenodo.25808505)
 
 [LaTeX source](main.tex) · [Exact verifier](verify.py) · [Releases](https://github.com/zxcipo753/chow-veronese-variety-secant-dimension-torrance-vannieuwenhoven/releases)
 
@@ -79,6 +79,20 @@ mkdir -p build
 tectonic -X compile main.tex --outdir build
 ```
 
+## Formalization
+
+A companion Lean 4 archive (`chow-veronese-variety-secant-dimension-torrance-vannieuwenhoven-lean4-v103.tar.gz`, namespace `CV`) is distributed with release `v1.0.3` under Lean `4.35.0` and Mathlib revision `56a00585` (`56a005855ea17e0b0958f73ec801ae140b0a1679`). It comprises 255 proof modules, 2,127 named declarations, 1,292 named theorems, and 121 kernel-checked evaluation minors, with 33,065 declarations checked via `lean4export 3.1.0`, `nanoda`, and Lean kernel replay.
+
+The archive proves 8 of the 13 numbered results (`lem:critical`, `thm:plane`, `lem:rays`, `cor:ternary`, `lem:cofactor`, `lem:insert`, `cor:room`, and `prop:finalcut`) and 2 of the 3 unnumbered lemmas (interpolation for prescribed types and combining the two images). The remaining five numbered results and *Tangents with a common product* remain open in full generality; across restricted ranges the library covers all nonsplit lengths $s<d$ for $d\ge 5$ and $n\ge 44$, all joins of at least two distinct types for $n\ge 98$, and multiple quartic, cubic, and four-variable critical regimes, leaving 166 critical two-part quartic pairs ($s=2$, $14\le n\le 97$), 329 critical mixed quartic pairs of type $(2,1,1)$ ($14\le n\le 179$), critical cubic powers for $n\ge 12$, $(n,d,s,r)=(4,11,4,28)$ and its mixed join, and split forms outside the verified low-dimensional formats. Both `affineDim` and `projDim` use transcendence degree, and the parameter spaces of Lemma 6.1 and Corollary 6.2 use the rank-open family interface of `CV/Families.lean`; see `SCOPE.md` inside the archive for the full theorem-by-theorem inventory.
+
+Because the Lean archive unpacks directly into its target directory, extract it into a dedicated subdirectory before verifying its checksums and running all 14 offline Python audit scripts:
+
+```sh
+mkdir -p lean4 && tar -xzf chow-veronese-variety-secant-dimension-torrance-vannieuwenhoven-lean4-v103.tar.gz -C lean4 && (cd lean4 && sha256sum -c SHA256SUMS && for s in *.py; do python3 -W error -IB "$s" && python3 -W error -IBO "$s"; done)
+```
+
+Note that `verify.py` in this repository checks assertions and must be run with `OMP_NUM_THREADS=1 python3 -I -B -W error verify.py` (without `-O`).
+
 ## Changes in 1.0.1
 
 - Section 1.2 gives the invariant-cone bounds for arbitrary multiplicities. Sections 4, 6 and 11 identify which arguments come from the split companion.
@@ -91,3 +105,5 @@ The paper and verification code are available under [CC BY 4.0](https://creative
 ## Version note
 
 Version `1.0.2` (preserving the original first-release date December 30, 2026) unifies the common-factor specialization and residual-subspace arguments and polishes the exposition while leaving every formal theorem statement and `verify.py` unchanged.
+
+Version `1.0.3` (preserving the original first-release date December 30, 2026) adds the companion Lean 4 archive (`chow-veronese-variety-secant-dimension-torrance-vannieuwenhoven-lean4-v103.tar.gz`) and documents its verified scope and verification commands while leaving all formal theorem statements and `verify.py` unchanged.
